@@ -86,7 +86,7 @@ export function SubmissionsFilterBar({
     <div className="flex flex-wrap items-center gap-3 mt-5 relative z-10">
 
       {/* Search */}
-      <div className="relative min-w-55 flex-1 max-w-sm">
+      <div className="relative w-full sm:w-auto sm:min-w-55 sm:flex-1 sm:max-w-sm">
         <Search
           className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
           style={{ color: "rgba(255,255,255,0.45)" }}
@@ -96,7 +96,7 @@ export function SubmissionsFilterBar({
           placeholder="Search org, reference, email…"
           defaultValue={activeSearch}
           onChange={handleSearch}
-          className="w-full pl-9 pr-4 py-2 rounded-lg text-sm font-medium placeholder:font-normal outline-none transition-all"
+          className="w-full pl-9 pr-4 py-2 rounded-lg text-base sm:text-sm font-medium placeholder:font-normal outline-none transition-all"
           style={{
             backgroundColor: "rgba(255,255,255,0.12)",
             border: "1px solid rgba(255,255,255,0.2)",
@@ -106,11 +106,11 @@ export function SubmissionsFilterBar({
       </div>
 
       {/* Category dropdown */}
-      <div className="relative">
+      <div className="relative w-full sm:w-auto">
         <select
           value={activeCategory}
           onChange={handleCategory}
-          className="appearance-none pl-4 pr-9 py-2 rounded-lg text-sm font-semibold outline-none cursor-pointer transition-all"
+          className="w-full appearance-none pl-4 pr-9 py-2 rounded-lg text-base sm:text-sm font-semibold outline-none cursor-pointer transition-all"
           style={dropdownStyle(!!activeCategory)}
         >
           <option value="">All Categories</option>
@@ -125,11 +125,11 @@ export function SubmissionsFilterBar({
       </div>
 
       {/* Classification dropdown */}
-      <div className="relative">
+      <div className="relative w-full sm:w-auto">
         <select
           value={activeClassification}
           onChange={handleClassification}
-          className="appearance-none pl-4 pr-9 py-2 rounded-lg text-sm font-semibold outline-none cursor-pointer transition-all"
+          className="w-full appearance-none pl-4 pr-9 py-2 rounded-lg text-base sm:text-sm font-semibold outline-none cursor-pointer transition-all"
           style={dropdownStyle(!!activeClassification)}
         >
           <option value="">All Classifications</option>

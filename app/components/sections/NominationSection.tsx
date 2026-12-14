@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { NominationCard } from "../cards/NominationCard";
+import { GoldBackdrop, SectionHeading } from "../theme";
+import { SUBMISSIONS_CLOSED_NOTICE, SUBMISSIONS_OPEN, TRACK_LIST } from "@/app/constants/awards";
 
 export default function NominationSection() {
    const router = useRouter();
@@ -12,60 +13,27 @@ export default function NominationSection() {
    };
 
    return (
-      <section id="nominate" className="min-h-screen relative overflow-hidden">
-         <div className="absolute top-50 -left-240 z-0">
-            <Image
-               src={"/leaf.png"}
-               alt=""
-               width={1800}
-               height={1800}
-               priority
-               unoptimized
-               className="object-cover rotate-180 opacity-15"
-            />
-         </div>
-         <div className="absolute -top-60 -right-235 z-0">
-            <Image
-               src={"/leaf.png"}
-               alt=""
-               width={1700}
-               height={1700}
-               priority
-               unoptimized
-               className="object-cover opacity-10"
-            />
-         </div>
-         <div className="flex flex-col min-h-screen lg:max-w-6xl lg:px-0 px-4 mx-auto items-center justify-center">
-            <div className="text-center mb-10">
-               <h2 className="font-alviona lg:text-[55px] text-4xl font-sans text-white lg:py-8 pt-14">
-                  Nominate a Green Guardian
-               </h2>
-            </div>
-            <div className="mb-10 z-10">
-               <div className="flex lg:flex-row flex-col lg:gap-x-12 gap-y-8">
-                  {categories.map((award) => (
-                     <NominationCard
-                        key={award.id}
-                        title={award.title}
-                        type={award.id}
-                        imgSrc={`/${award.id}.png`}
-                        onClick={() => handleOnCardClick(award.id)}
-                     ></NominationCard>
-                  ))}
-               </div>
+      <section id="nominate" className="relative min-h-screen overflow-hidden bg-white py-20 lg:py-24">
+         <GoldBackdrop corners="both" />
+         <div className="relative mx-auto flex flex-col items-center px-4 lg:max-w-6xl xl:px-0">
+            <SectionHeading title="Nominate a Green Guardian" center />
+            {!SUBMISSIONS_OPEN && (
+               <p className="mt-6 rounded-full bg-forest px-6 py-2.5 text-center text-sm font-semibold text-gold-light">
+                  {SUBMISSIONS_CLOSED_NOTICE}
+               </p>
+            )}
+            {/* items-start: opening one card must not stretch its neighbours */}
+            <div className="mt-12 flex w-full flex-wrap items-start justify-center gap-8">
+               {TRACK_LIST.map((track) => (
+                  <NominationCard
+                     key={track.id}
+                     track={track}
+                     onClick={() => handleOnCardClick(track.id)}
+                     className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)]"
+                  />
+               ))}
             </div>
          </div>
       </section>
    );
 }
-
-const categories = [
-   {
-      id: "lgu",
-      title: "Local Government Units",
-   },
-   {
-      id: "msme",
-      title: "MSMEs and Large Corporations",
-   },
-];

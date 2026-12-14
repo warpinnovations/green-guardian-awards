@@ -2,6 +2,14 @@
 
 import { ChevronDown } from "lucide-react";
 import * as React from "react";
+import {
+  JUDGING_CRITERIA,
+  MAJOR_AWARDS,
+  SUBMISSIONS_CLOSED_NOTICE,
+  SUBMISSIONS_OPEN,
+  TRACK_LIST,
+} from "@/app/constants/awards";
+import { CoverBackdrop } from "../theme";
 
 type FAQ = {
   question: string;
@@ -16,7 +24,7 @@ const faqs: FAQ[] = [
     question: "What is the Green Guardian Awards?",
     answer: [
       {
-        main: "The Green Guardian Awards is an environmental recognition program of The Daily Guardian that celebrates outstanding sustainability initiatives by Local Government Units (LGUs) and businesses in the Province of Iloilo. It highlights ecological innovation, climate resilience, and community-centered environmental stewardship.",
+        main: "The Green Guardian Awards is the Daily Guardian's biggest annual gathering of sustainability and environmental stewards in Western Visayas. It is an environmental stewardship program that celebrates Local Government Units (LGUs), businesses, individuals, and youth organizations driving climate resilience and sustainability across the region.",
       },
     ],
   },
@@ -24,11 +32,10 @@ const faqs: FAQ[] = [
     question: "Who can join the awards?",
     answer: [
       {
-        main: "Eligible participants include:",
-        sub: [
-          "LGUs within the Province of Iloilo — municipalities, the highly urbanized city (HUC), and the component city.",
-          "Businesses located in Iloilo Province and Iloilo City, including MSMEs (minimum 2 years of operation) and large corporations (minimum 5 years of operation)",
-        ],
+        main: SUBMISSIONS_OPEN
+          ? "Nominations are open in five tracks:"
+          : `${SUBMISSIONS_CLOSED_NOTICE}. When they open, there will be five tracks:`,
+        sub: TRACK_LIST.map((track) => `${track.title}: ${track.nominees}`),
       },
     ],
   },
@@ -47,7 +54,18 @@ const faqs: FAQ[] = [
     question: "Can we submit a project that has already won another award?",
     answer: [
       {
-        main: "No. Entries must not have received recognition from any regional, national, or international award-giving body to ensure fairness and highlight fresh initiatives.",
+        main: "For MSMEs and large corporations, no: entries must not have received recognition from any regional, national, or international award-giving body.",
+      },
+      {
+        main: "Guidelines on prior recognition for the other tracks are to be announced.",
+      },
+    ],
+  },
+  {
+    question: "What are the Major Awards?",
+    answer: [
+      {
+        sub: MAJOR_AWARDS.map((award) => `${award.title}: ${award.description}`),
       },
     ],
   },
@@ -70,12 +88,7 @@ const faqs: FAQ[] = [
     answer: [
       {
         main: "Entries will be evaluated based on the following:",
-        sub: [
-          "Impact – 40 %",
-          "Sustainability & Replicability – 25 %",
-          "Community Engagement & Inclusivity – 20 %",
-          "Innovation & Creativity – 15 %",
-        ],
+        sub: JUDGING_CRITERIA.map((c) => `${c.name} – ${c.weight}%`),
       },
     ],
   },
@@ -110,7 +123,7 @@ function FAQItem({
   onToggle: () => void;
 }) {
   return (
-    <div className="rounded-2xl border border-[#f3d107] bg-[#f3d107]/5">
+    <div className="rounded-2xl border border-gold/45 bg-forest/60">
       <button
         type="button"
         onClick={onToggle}
@@ -119,7 +132,7 @@ function FAQItem({
       >
         <span className="font-semibold text-white">{faq.question}</span>
 
-        <ChevronDown size={20} color="#ffff" />
+        <ChevronDown size={20} className={`shrink-0 text-gold-light transition-transform ${isOpen ? "rotate-180" : ""}`} />
       </button>
 
       <div
@@ -140,13 +153,11 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = React.useState<number | null>(null);
 
   return (
-    <section id="top" className="flex relative min-h-screen lg:pb-10 lg:pt-32 py-20">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-white/10" />
-      </div>
+    <section id="top" className="flex relative min-h-screen overflow-hidden lg:pb-10 lg:pt-32 py-20">
+      <CoverBackdrop />
 
-      <div className="lg:grid lg:grid-cols-[1fr_3fr] items-center relative z-10 mx-auto w-full lg:px-20 px-4 lg:gap-10">
-        <h2 className="lg:text-5xl text-2xl lg:text-start text-center font-bold text-white lg:-mt-32 lg:mb-8 mb-10">
+      <div className="lg:grid lg:grid-cols-[1fr_3fr] items-center relative mx-auto w-full lg:px-20 px-4 lg:gap-10">
+        <h2 className="font-alviona lg:text-5xl text-4xl lg:text-start text-center text-cream lg:-mt-32 lg:mb-8 mb-10">
           Frequently Asked Questions
         </h2>
 

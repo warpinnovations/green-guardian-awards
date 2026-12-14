@@ -39,11 +39,11 @@ export default function AdminRegistrationPage() {
   }, []);
 
   return (
-    <main className="min-h-screen p-6 bg-gray-50">
+    <main className="min-h-screen p-4 sm:p-6 bg-gray-50">
       <Header variant="minimal" />
       <div className="max-w-4xl mx-auto mt-25 bg-white shadow rounded-2xl overflow-hidden">
-        <div className="p-8">
-          <h1 className="text-3xl font-bold mb-4">Registrations</h1>
+        <div className="p-4 sm:p-8">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-4">Registrations</h1>
 
           {loading && <p>Loading registrations...</p>}
           {error && <p className="text-red-500">{error}</p>}
@@ -61,7 +61,7 @@ export default function AdminRegistrationPage() {
               <tbody>
                 {registrations.map((reg) => (
                   <tr key={reg.id} className="border-b border-neutral-100 hover:bg-gray-50">
-                    <td className="p-2">{reg.name}</td>
+                    <td className="p-2 wrap-anywhere">{reg.name}</td>
                     <td className="p-2">
                       {new Date(reg.created_at).toLocaleString("en-US", {
                         month: "short",

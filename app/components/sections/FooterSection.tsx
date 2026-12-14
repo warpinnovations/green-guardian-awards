@@ -1,12 +1,16 @@
 "use client";
 
+import { AWARDS_YEAR } from "@/app/constants/awards";
+import { GoldRule } from "../theme";
+
 export default function FooterSection() {
   return (
-     <section className="flex relative bg-[#0c2725]/50 text-white py-6 bottom-0 w-full min-h-16">
-        <div className="mx-auto max-w-7xl px-4 text-center space-y-3">
+     <footer className="relative w-full bg-forest text-white">
+        <GoldRule />
+        <div className="mx-auto max-w-7xl px-4 py-8 text-center space-y-3">
            {/* Legal */}
            <p className="text-sm text-white/80">
-              &copy; {new Date().getFullYear()} Green Guardian Awards. All
+              &copy; {AWARDS_YEAR} Green Guardian Awards. All
               rights reserved.
            </p>
 
@@ -17,13 +21,13 @@ export default function FooterSection() {
               .
               <br />
               Organized and administered by{" "}
-              <span className="font-medium text-[#f3d107]">
+              <span className="font-medium text-gold-light">
                  Daily Guardian
               </span>
               , a renascent Iloilo-based publishing firm and media organization.
            </p>
-           <p className="text-[13px] text-white/90">For inquiries, please contact us at <a href="mailto:dailyguardianmarketing@gmail.com" className="text-[#f3d107]">dailyguardianmarketing@gmail.com</a>.</p>
+           <p className="text-[13px] text-white/90">For inquiries, please contact us at <a href="mailto:dailyguardianmarketing@gmail.com" className="text-gold-light">dailyguardianmarketing@gmail.com</a>.</p>
         </div>
-     </section>
+     </footer>
   );
 }

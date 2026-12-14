@@ -2,11 +2,18 @@
 
 import Image from "next/image";
 import DGLogo from "../../../public/logos/dg-logo-black.png";
+import { CoverBackdrop, GOLD_BUTTON, LeafRing } from "../theme";
+import {
+   PRIMER_FILE,
+   SLOGAN,
+   SUBMISSIONS_CLOSED_NOTICE,
+   SUBMISSIONS_OPEN,
+   TAGLINE,
+} from "@/app/constants/awards";
 
+const RING = "top-1/2 w-[520px] -translate-y-1/2 opacity-[0.12] md:w-[min(62vw,880px)] md:opacity-[0.17]";
 
 export default function HeroSection() {
-   const primer = "Green Guardian Awards Primer.pdf";
-
    const scrollToId = (id: string) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -14,223 +21,92 @@ export default function HeroSection() {
    };
 
    return (
-      <div className="min-h-screen bg-slate-100 text-white relative overflow-hidden font-(family-name:--font-poppins)">
-         <div className="fixed inset-0 bg-gradient-radial " />
-         {/* Navigation */}
-         <nav className="relative z-50 px-4 lg:px-20 py-4">
-            <div className="max-w-400 mx-auto mt-5 flex justify-between items-center">
-               <div className="flex items-center gap-4">
-                  <Image
-                     src={DGLogo}
-                     alt="Daily Guardian"
-                     width={250}
-                     height={150}
-                     className="mb-2 mt-2 object-contain lg:w-72 w-52 invert"
-                  />
-               </div>
-               <div className="lg:flex hidden gap-4">
-                  {/* hide for now */ }
-                  {/* <a
-                     href={`/api/download/${encodeURIComponent(primer)}`}
-                     className="text-center px-8 py-3 rounded-xl border-2 border-[#f3d107]/90 text-[#f3d107]/90 hover:bg-[#8FC73F]/10 transition-all duration-300 font-bold hover:-translate-y-1 hover:shadow-lg hover:shadow-[#8FC73F]/30 cursor-pointer"
-                  >
-                     Download Primer
-                  </a>
-                  <button
-                     onClick={() => scrollToId("nominate")}
-                     className="text-neutral-900/90 lg:px-8 px-3 py-3 rounded-xl bg-linear-to-r from-[#8FC73F] to-[#b5d443] lg:text-base text-sm hover:shadow-xl hover:shadow-[#b5d443]/50 transition-all duration-300 font-bold hover:-translate-y-1 cursor-pointer"
-                  >
-                     Enter Now!
-                  </button> */}
-               </div>
-            </div>
-         </nav>
-         {/* Hero Section */}
-         <div className="relative max-w-400 mx-auto px-5 lg:px-20 lg:pt-10">
-            <div className="grid lg:grid-cols-[1.9fr_0.7fr] lg:gap-36 gap-20 items-start">
-               <div className="lg:space-y-3 space-y-6">
-                  <h1 className="text-[34px] lg:text-[52px] font-black leading-none lg:mb-3 tracking-tighter animate-fade-in-up">
-                     <span className="font-alviona block bg-white/90 bg-clip-text text-transparent text-left">
-                        GREEN GUARDIAN
-                     </span>
-                     <span className="font-alviona block bg-linear-to-r from-[#f3d107]/90 to-[#f3d107]/90 bg-clip-text text-transparent text-left">
-                        AWARDS
-                     </span>
-                  </h1>
-                  <h2
-                     className="lg:text-xl text-[17px] font-semibold text-white animate-fade-in-up text-left my-6"
-                     style={{ animationDelay: "0.2s" }}
-                  >
-                     Celebrating Sustainability and Ecological Innovation in
-                     Iloilo
-                  </h2>
-                  <p
-                     className="lg:text-[15px] text-[14px] text-white leading-relaxed animate-fade-in-up my-4 text-left"
-                     style={{ animationDelay: "0.4s" }}
-                  >
-                     The Green Guardian Awards recognizes <span className="text-[#f3d107] font-semibold">Local Government Units (LGUs)</span>—including municipalities, the highly urbanized city (HUC), and the component city—as well as <span className="text-[#f3d107] font-semibold">micro, small, and medium enterprises (MSMEs) and large corporations</span> that champion sustainability, ecological innovation, and community-driven environmental action.
-                  </p>
-                  <div
-                     className="animate-fade-in-up"
-                     style={{ animationDelay: "0.8s" }}
-                  >
-                     <p className="lg:text-[15px] text-[14px] leading-relaxed text-white/90 text-left mt-4">
-                        Through this program, the Awards aim to foster a strong culture of environmental stewardship by honoring exemplary initiatives, showcasing best practices, and inspiring wider adoption of sustainable solutions throughout Iloilo.
-                     </p>
-                  </div>
-                  {/* CTA Buttons */}
-                  <div
-                     className="flex flex-col sm:flex-row gap-6 animate-fade-in-up mt-7 mb-5 pb-5"
-                     style={{ animationDelay: "1s" }}
-                  >
-                     <button
-                        onClick={() => scrollToId("nominate")}
-                        className="cursor-pointer px-10 py-3 rounded-2xl bg-linear-to-r from-[#f3d107]/90 to-amber-400/90 text-neutral-900/90 hover:shadow-xl hover:shadow-amber-400/50 transition-all duration-300 font-bold text-lg hover:-translate-y-1"
-                     >
-                        Join the Awards
-                     </button>
-                     <a
-                        href={`/api/download/${encodeURIComponent(primer)}`}
-                        className="text-center cursor-pointer px-10 py-3 rounded-2xl border-2 border-white text-white hover:bg-[#8FC73F]/10 transition-all duration-300 font-bold text-lg hover:-translate-y-1"
-                     >
-                        Download Primer
-                     </a>
-                  </div>
+      <section className="relative flex min-h-[clamp(760px,100svh,900px)] flex-col items-center overflow-hidden text-center text-white">
+         <CoverBackdrop priority />
+         <LeafRing className={`${RING} -left-[430px] md:-left-[calc(min(62vw,880px)*0.66)]`} />
+         <LeafRing className={`${RING} -right-[430px] rotate-180 md:-right-[calc(min(62vw,880px)*0.66)]`} />
 
-                  {/* Co-presented by */}
-                  <div className="animate-fade-in-up mt-3 mb-5" style={{ animationDelay: "1.1s" }}>
-                     <p className="text-white/60 text-xs uppercase tracking-widest mb-3 text-center lg:text-left">Co-presented by</p>
-                     <div className="flex items-center gap-8 mt-3 justify-center lg:justify-start">
-                        <Image
-                           src="/logos/jci-logo.png"
-                           alt="JCI Philippines"
-                           width={140}
-                           height={140}
-                           className="object-contain h-14 w-auto"
-                        />
-                        <Image
-                           src="/logos/jci-regatta-2026-white.png"
-                           alt="Regatta 2026 All Aboard"
-                           width={260}
-                           height={120}
-                           className="object-contain h-14 w-auto"
-                        />
-                     </div>
-                  </div>
+         <div className="relative flex w-full max-w-[900px] flex-1 flex-col items-center justify-center px-6 pt-11 pb-6 motion-safe:animate-fade-up">
+            <Image
+               src={DGLogo}
+               alt="Daily Guardian"
+               loading="eager"
+               className="mb-8 h-auto w-[190px] invert md:mb-11 md:w-[250px]"
+            />
 
-                  <p className="text-white/90 text-sm leading-relaxed text-center lg:text-left animate-fade-in-up pt-5 mt-8" style={{ animationDelay: "1.2s" }}>
-                     Need help? Contact committee: 
-                     <br className="sm:hidden" />
-                     <a
-                        href="mailto:dailyguardianmarketing@gmail.com"
-                        className="font-semibold break-all hover:underline"
-                     >
-                        &nbsp;dailyguardianmarketing@gmail.com
-                     </a>
-                     <span className="hidden sm:inline"> | </span>
-                     <br className="sm:hidden" />
-                     <a href="tel:+639171371799" className="font-semibold hover:underline">
-                        +63&nbsp;917&nbsp;137&nbsp;1799
-                     </a>
-                     {" | "}
-                     <a href="tel:+639171123139" className="font-semibold hover:underline">
-                        +63&nbsp;917&nbsp;112&nbsp;3139
-                     </a>
-                  </p>
-               </div>
-               {/* Trophy */}
-               <div
-                  className="relative lg:h-150 h-120 flex items-center justify-center"
+            <h1 className="flex items-center justify-center gap-3.5 md:gap-[30px]">
+               <Image
+                  src="/theme/mark.png"
+                  alt=""
+                  width={474}
+                  height={800}
+                  sizes="(min-width: 768px) 136px, 70px"
+                  loading="eager"
+                  className="h-[118px] w-auto md:h-[230px]"
+               />
+               <Image
+                  src="/theme/wordmark-light.png"
+                  alt="Green Guardian Awards"
+                  width={1097}
+                  height={761}
+                  sizes="(min-width: 768px) 315px, 162px"
+                  loading="eager"
+                  className="h-[112px] w-auto md:h-[218px]"
+               />
+            </h1>
+
+            <p className="mt-9 text-lg font-medium leading-normal md:text-[23px]">{SLOGAN}</p>
+            <p className="mt-2.5 max-w-[620px] text-sm leading-7 text-white/70">{TAGLINE}</p>
+
+            {!SUBMISSIONS_OPEN && (
+               <p className="mt-6 rounded-full border border-gold/60 bg-forest/60 px-5 py-2 text-sm font-semibold text-gold-light">
+                  {SUBMISSIONS_CLOSED_NOTICE}
+               </p>
+            )}
+
+            <div className={`${SUBMISSIONS_OPEN ? "mt-8" : "mt-5"} flex w-full flex-col gap-4 sm:w-auto sm:flex-row`}>
+               <button type="button" onClick={() => scrollToId("nominate")} className={`${GOLD_BUTTON} px-9 py-4`}>
+                  Join the Awards
+               </button>
+               <a
+                  href={`/api/download/${encodeURIComponent(PRIMER_FILE)}`}
+                  className="rounded-full border-2 border-white/75 px-9 py-3.5 font-bold transition hover:-translate-y-0.5 hover:bg-white/10"
                >
-                  <Image
-                     src={"/logos/trophy.png"}
-                     alt="Trophy"
-                     width={260}
-                     height={260}
-                     className="lg:w-65 w-60 object-contain 
-               animate-[trophyPulse_3s_ease-in-out_infinite]"
-                  />
-               </div>
+                  Download Primer
+               </a>
+            </div>
+
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+               <p className="w-full text-[11px] uppercase tracking-[0.22em] text-white/60 sm:w-auto">
+                  Co-presented by
+               </p>
+               <Image src="/logos/jci-logo.png" alt="JCI Philippines" width={112} height={56} className="h-11 w-auto" />
+               <Image
+                  src="/logos/jci-regatta-2026-white.png"
+                  alt="Regatta 2026 All Aboard"
+                  width={121}
+                  height={56}
+                  className="h-11 w-auto"
+               />
             </div>
          </div>
 
-         <style jsx>{`
-            @keyframes trophyPulse {
-               0%, 100% {
-                  transform: scale(1);
-                  filter: drop-shadow(0 0 15px rgba(184, 213, 80, 0.4));
-               }
-               50% {
-                  transform: scale(1.02);
-                  filter: drop-shadow(0 0 35px rgba(184, 213, 80, 0.9));
-               }
-            }
-            @keyframes pulse-slow {
-               0%,
-               100% {
-                  transform: scale(1);
-                  opacity: 0.5;
-               }
-               50% {
-                  transform: scale(1.2);
-                  opacity: 0.8;
-               }
-            }
-            @keyframes fade-in-up {
-               from {
-                  opacity: 0;
-                  transform: translateY(40px);
-               }
-               to {
-                  opacity: 1;
-                  transform: translateY(0);
-               }
-            }
-
-            @keyframes fade-in-down {
-               from {
-                  opacity: 0;
-                  transform: translateY(-20px);
-               }
-               to {
-                  opacity: 1;
-                  transform: translateY(0);
-               }
-            }
-
-            @keyframes fade-in {
-               from {
-                  opacity: 0;
-               }
-               to {
-                  opacity: 1;
-               }
-            }
-
-            .animate-pulse-slow {
-               animation: pulse-slow 3s ease-in-out infinite;
-            }
-
-            .animate-fade-in-up {
-               animation: fade-in-up 0.8s ease-out backwards;
-            }
-
-            .animate-fade-in-down {
-               animation: fade-in-down 0.6s ease-out;
-            }
-
-            .animate-fade-in {
-               animation: fade-in 1s ease-out backwards;
-            }
-
-            .bg-gradient-radial {
-               background: radial-gradient(
-                  ellipse at bottom left,
-                  #8fc73f 0%,
-                  #1f5238 60%
-               );
-            }
-         `}</style>
-      </div>
+         <p className="relative px-6 pb-6 text-[13px] leading-6 text-white/70">
+            Need help? Contact committee:{" "}
+            <br className="sm:hidden" />
+            <a href="mailto:dailyguardianmarketing@gmail.com" className="break-all font-semibold hover:underline">
+               dailyguardianmarketing@gmail.com
+            </a>
+            <span className="hidden sm:inline"> | </span>
+            <br className="sm:hidden" />
+            <a href="tel:+639171371799" className="whitespace-nowrap font-semibold hover:underline">
+               +63 917 137 1799
+            </a>
+            {" | "}
+            <a href="tel:+639171123139" className="whitespace-nowrap font-semibold hover:underline">
+               +63 917 112 3139
+            </a>
+         </p>
+      </section>
    );
 }

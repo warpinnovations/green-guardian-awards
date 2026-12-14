@@ -53,7 +53,7 @@ function accentForTopic(topic: string): string {
 
 function PrimerPage() {
   return (
-    <div className="relative items-center flex min-h-screen w-full flex-col bg-[#0e0c00] font-serif overflow-hidden">
+    <div className="relative items-center flex h-full w-full flex-col bg-[#0e0c00] font-serif overflow-x-hidden overflow-y-auto">
       {/* Masthead */}
       <div className="shrink-0 border-b border-[#2a2200] px-5 pb-3 text-center py-3">
         <p className="mb-2 font-sans text-[8px] font-bold uppercase tracking-[4px] text-[#ffde00] mt-4">
@@ -122,7 +122,7 @@ function PrimerPage() {
 
 function ClosingPage() {
   return (
-    <div className="relative flex min-h-screen w-full flex-col bg-[#0e0c00] font-serif overflow-hidden">
+    <div className="relative flex h-full w-full flex-col bg-[#0e0c00] font-serif overflow-x-hidden overflow-y-auto">
       {/* Masthead */}
       <div className="shrink-0 border-b border-[#2a2200] px-5 pb-3 text-center py-10">
         <p className="mb-2 font-sans text-[8px] font-bold uppercase tracking-[4px] text-[#ffde00] mt-6">
@@ -135,7 +135,7 @@ function ClosingPage() {
       </div>
 
       {/* Hero Section — fills remaining space */}
-      <div className="relative flex flex-1 flex-col overflow-hidden bg-[#1a1400]">
+      <div className="relative flex grow shrink-0 flex-col overflow-hidden bg-[#1a1400]">
         {/* Ghost "25" watermark */}
         <div
           className="pointer-events-none absolute -bottom-6 -right-2 select-none font-sans text-[150px] font-black leading-none text-[#c9a227]"
@@ -451,7 +451,7 @@ function FlippingBook({ pages, currentSpread, onSpreadChange }: FlippingBookProp
   }, [flip]);
 
   return (
-    <div className="flex flex-col items-center justify-center w-full h-screen bg-[#ffde00] font-serif">
+    <div className="flex flex-col items-center justify-center w-full h-dvh bg-[#ffde00] font-serif">
 
       {/* ── Paper ── */}
       <div
@@ -507,7 +507,7 @@ function FlippingBook({ pages, currentSpread, onSpreadChange }: FlippingBookProp
             disabled={!canGoBackward || animState !== "idle"}
             onMouseEnter={() => setHoverZone("left")}
             onMouseLeave={() => setHoverZone(null)}
-            className="absolute left-0 top-0 bottom-0 w-20 z-40 transition-all duration-200 disabled:cursor-default"
+            className="absolute left-0 top-0 bottom-0 w-20 pointer-coarse:w-10 pointer-coarse:bottom-28 z-40 transition-all duration-200 disabled:pointer-events-none"
             style={{
               background: hoverZone === "left" && canGoBackward
                 ? "linear-gradient(to right, rgba(200,168,75,0.12), transparent)"
@@ -531,7 +531,7 @@ function FlippingBook({ pages, currentSpread, onSpreadChange }: FlippingBookProp
             disabled={!canGoForward || animState !== "idle"}
             onMouseEnter={() => setHoverZone("right")}
             onMouseLeave={() => setHoverZone(null)}
-            className="absolute right-0 top-0 bottom-0 w-20 z-40 transition-all duration-200 disabled:cursor-default"
+            className="absolute right-0 top-0 bottom-0 w-20 pointer-coarse:w-10 pointer-coarse:bottom-28 z-40 transition-all duration-200 disabled:pointer-events-none"
             style={{
               background: hoverZone === "right" && canGoForward
                 ? "linear-gradient(to left, rgba(200,168,75,0.12), transparent)"
@@ -571,7 +571,7 @@ export default function NewspaperPage() {
   ], []);
 
   return (
-    <main className="w-full min-h-screen overflow-x-hidden">
+    <main className="w-full min-h-dvh overflow-x-hidden">
       <FlippingBook
         pages={pages}
         currentSpread={currentSpread}

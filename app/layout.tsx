@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import "./globals.css";
+import { AWARDS_YEAR, SLOGAN } from "@/app/constants/awards";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,8 +20,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Green Guardian Awards",
-  description: "Celebrating Sustainability and Ecological Innovation in Iloilo",
+  title: `Green Guardian Awards ${AWARDS_YEAR}`,
+  description: SLOGAN,
   icons: {
     icon: "/logos/asset-colored.png",
   },

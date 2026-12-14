@@ -1,9 +1,14 @@
 import { NextResponse } from "next/server";
 import { transporter } from "@/app/lib/nodemailer/transporter";
 import { acceptanceEmailTemplate } from "@/app/utils/email-templates/acceptanceTemplate";
+import { SUBMISSIONS_CLOSED_NOTICE, SUBMISSIONS_OPEN } from "@/app/constants/awards";
 
 export async function POST(req: Request) {
   try {
+    if (!SUBMISSIONS_OPEN) {
+      return NextResponse.json({ error: SUBMISSIONS_CLOSED_NOTICE }, { status: 403 });
+    }
+
     const {
       email,
       fullName,

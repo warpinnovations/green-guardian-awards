@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/app/lib/supabase/admin";
+import { SUBMISSIONS_CLOSED_NOTICE, SUBMISSIONS_OPEN, TRACKS, isTrackId } from "@/app/constants/awards";
+import { NOMINATION_FORMS, uploadFields } from "@/app/constants/nominationForms";
 
 function wordCount(s: string) {
   return s.trim().split(/\s+/).filter(Boolean).length;
 }
 
 type CreateBidEntryBody = {
+  track: string;
+  includes_minors?: boolean;
+  guardian_consent_confirmed: boolean;
+
   org_name: string;
   org_address: string;
   classification: string;
@@ -29,9 +35,9 @@ type CreateBidEntryBody = {
   video_link?: string | null;
 
   // storage paths (already uploaded)
-  authorization_form_doc_path?: string | null; // LGU only
-  business_permit_path?: string | null; // MSME only
-  dti_sec_permit_path?: string | null; // MSME only
+  authorization_form_doc_path?: string | null; // LGU form, or youth proof of status
+  business_permit_path?: string | null; // businesses only
+  dti_sec_permit_path?: string | null; // businesses only
 
   key_visual_path: string;
   bid_doc_path: string;
@@ -45,9 +51,16 @@ type CreateBidEntryBody = {
 
 export async function POST(req: Request) {
   try {
+    if (!SUBMISSIONS_OPEN) {
+      return NextResponse.json({ error: SUBMISSIONS_CLOSED_NOTICE }, { status: 403 });
+    }
+
     const body = (await req.json()) as CreateBidEntryBody;
 
     const {
+      track,
+      includes_minors,
+      guardian_consent_confirmed,
       org_name,
       org_address,
       classification,
@@ -79,9 +92,6 @@ export async function POST(req: Request) {
       info_certified,
     } = body;
 
-    const isLGU = classification === "Local Government Unit";
-    const isMSME = classification === "Business";
-
     if (
       !org_name ||
       !org_address ||
@@ -97,6 +107,7 @@ export async function POST(req: Request) {
       !bid_doc_path ||
       !project_doc_path ||
       data_privacy_consent !== true ||
+      guardian_consent_confirmed !== true ||
       terms_accepted !== true ||
       info_certified !== true
     ) {
@@ -106,16 +117,40 @@ export async function POST(req: Request) {
       );
     }
 
-    if (isLGU && !authorization_form_doc_path) {
+    if (
+      !isTrackId(track) ||
+      !TRACKS[track].awards.some((a) => a.title === award_category) ||
+      !NOMINATION_FORMS[track].classifications.some((c) => c.value === classification)
+    ) {
       return NextResponse.json(
-        { error: "Authorization form is required for LGU submissions." },
+        { error: "The track, award category or classification is not valid." },
         { status: 400 },
       );
     }
 
-    if (isMSME && (!business_permit_path || !dti_sec_permit_path)) {
+    const fields = uploadFields(track);
+    const uses = (key: string) => fields.some((f) => f.key === key);
+
+    if (uses("authorization_form_document") && !authorization_form_doc_path) {
       return NextResponse.json(
-        { error: "Business permit and DTI/SEC permit are required for MSME submissions." },
+        { error: "The authorization form or proof of status is required." },
+        { status: 400 },
+      );
+    }
+
+    if (uses("business_permit_document") && (!business_permit_path || !dti_sec_permit_path)) {
+      return NextResponse.json(
+        { error: "Business permit and DTI/SEC permit are required." },
+        { status: 400 },
+      );
+    }
+
+    if (
+      includes_minors === true &&
+      !supporting_doc_paths?.some((p) => p.includes("/guardian-consent-"))
+    ) {
+      return NextResponse.json(
+        { error: "Parental or guardian consent is required." },
         { status: 400 },
       );
     }
@@ -156,9 +191,11 @@ export async function POST(req: Request) {
         project_description,
         video_link: video_link || null,
 
-        authorization_form_doc_path: isLGU ? authorization_form_doc_path : null,
-        business_permit_path: isMSME ? business_permit_path : null,
-        dti_sec_permit_path: isMSME ? dti_sec_permit_path : null,
+        authorization_form_doc_path: uses("authorization_form_document")
+          ? authorization_form_doc_path
+          : null,
+        business_permit_path: uses("business_permit_document") ? business_permit_path : null,
+        dti_sec_permit_path: uses("dti_sec_document") ? dti_sec_permit_path : null,
 
         key_visual_path,
         bid_doc_path,

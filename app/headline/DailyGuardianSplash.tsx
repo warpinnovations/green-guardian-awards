@@ -21,7 +21,7 @@ export default function DailyGuardianSplash({
   onReadArchive,
 }: DailyGuardianSplashProps) {
   return (
-    <div className="relative flex min-h-screen w-full flex-col bg-[#0e0c00] font-serif overflow-hidden">
+    <div className="relative flex h-full w-full flex-col bg-[#0e0c00] font-serif overflow-x-hidden overflow-y-auto">
       {/* Masthead */}
       <div className="shrink-0 border-b border-[#2a2200] px-5 pb-3 text-center py-10">
         <p className="mb-2 font-sans text-[8px] font-bold uppercase tracking-[4px] text-[#ffde00] mt-6">
@@ -34,7 +34,7 @@ export default function DailyGuardianSplash({
       </div>
 
       {/* Hero Section — fills remaining space */}
-      <div className="relative flex flex-1 flex-col overflow-hidden bg-[#1a1400]">
+      <div className="relative flex grow shrink-0 flex-col overflow-hidden bg-[#1a1400]">
         {/* Ghost "25" watermark */}
         <div
           className="pointer-events-none absolute -bottom-6 -right-2 select-none font-sans text-[150px] font-black leading-none text-[#c9a227]"

@@ -1,7 +1,9 @@
+import { AWARDS_YEAR } from "@/app/constants/awards";
+
 interface AcceptanceEmailProps {
   fullName: string;
   orgName: string;
-  track: "Local Government Unit" | "Business";
+  track: string;
   awardCategory: string;
   referenceId: string;
   submittedAt: string;
@@ -15,10 +17,10 @@ export function acceptanceEmailTemplate({
   referenceId,
   submittedAt,
 }: AcceptanceEmailProps) {
-  const year = new Date().getFullYear();
+  const year = AWARDS_YEAR;
 
   return {
-    subject: "Green Guardian Awards – Submission Confirmed",
+    subject: `Green Guardian Awards ${year} – Submission Confirmed`,
     html: `
 <div style="margin:0; padding:0; background:#f6f7f8;">
   <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">
@@ -94,7 +96,7 @@ export function acceptanceEmailTemplate({
                   <td style="padding:16px 18px;">
                     <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;">
                       <tr>
-                        <td style="padding:7px 0; width:180px; color:#333;"><strong>Organization</strong></td>
+                        <td style="padding:7px 0; width:180px; color:#333;"><strong>Nominee</strong></td>
                         <td style="padding:7px 0; color:#111;">${orgName}</td>
                       </tr>
                       <tr>

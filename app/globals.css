@@ -36,6 +36,23 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@theme {
+  --color-forest: #0a2724;
+  --color-gold: #d4af37;
+  --color-gold-light: #f1d77a;
+  --color-gold-ink: #876811;
+  --color-cream: #f6f9e3;
+  --color-ink: #3f4f4a;
+  --animate-fade-up: fade-up 0.8s ease-out backwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;

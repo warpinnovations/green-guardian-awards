@@ -69,6 +69,13 @@ type SignedResult =
 const isImage = (p: string) => /\.(png|jpg|jpeg|webp)$/i.test(p);
 const filename = (p: string) => p.split("/").pop() ?? "file";
 
+function supportingLabel(path: string) {
+  const name = filename(path);
+  if (name.startsWith("endorsement-")) return "Endorsement";
+  if (name.startsWith("guardian-consent-")) return "Parental / Guardian Consent";
+  return "Supporting File";
+}
+
 function format(value: unknown): string {
   if (!value) return "—";
   if (typeof value === "boolean") return value ? "Yes" : "No";
@@ -99,7 +106,7 @@ function Field({ label, value }: { label: string; value: unknown }) {
       <div className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
         {label}
       </div>
-      <div className="text-[15px] text-neutral-800 break-words leading-relaxed">
+      <div className="text-[15px] text-neutral-800 wrap-anywhere leading-relaxed">
         {format(value)}
       </div>
     </div>
@@ -141,7 +148,7 @@ function FileBlock({
   return (
     <div className="py-5 border-b border-neutral-100 last:border-0">
       <div className="flex justify-between items-start gap-4">
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <div className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
             {label}
           </div>
@@ -151,7 +158,7 @@ function FileBlock({
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
             )}
-            <span className="truncate">{name}</span>
+            <span className="min-w-0 truncate">{name}</span>
           </div>
 
           {!signed.ok && path && (
@@ -216,14 +223,14 @@ export default async function AdminSubmissionDetail({
   return (
     <div className="min-h-screen" style={{ background: 'linear-gradient(to bottom, #f6f7f8 0%, #ffffff 100%)' }}>
       <div
-        className="px-6 py-6 text-white shadow-lg relative overflow-hidden"
+        className="px-4 sm:px-6 py-6 text-white shadow-lg relative overflow-hidden"
         style={{ background: `linear-gradient(135deg, ${BRAND.green} 0%, #0d3330 100%)` }}
       >
         <div className="absolute top-0 right-0 w-64 h-64 opacity-10">
           <div className="w-full h-full rounded-full" style={{ background: BRAND.gold }}></div>
         </div>
 
-        <div className="max-w-6xl mx-auto flex justify-between items-center relative z-10">
+        <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3 relative z-10">
           <div>
             <div className="text-xs opacity-70 uppercase tracking-wider font-medium mb-1">
               Admin Dashboard
@@ -243,7 +250,7 @@ export default async function AdminSubmissionDetail({
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 py-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
         <Link
           href="/admin/submissions"
           className="inline-flex items-center gap-2 text-sm font-medium hover:gap-3 transition-all mb-8 group"
@@ -256,10 +263,10 @@ export default async function AdminSubmissionDetail({
         </Link>
 
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-neutral-900">
+          <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 wrap-anywhere">
             {data.project_title || `Submission ${data.reference_id}`}
           </h1>
-          <div className="flex items-center gap-4 mt-3 text-sm text-neutral-500">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3 text-sm text-neutral-500">
             <div className="flex items-center gap-2">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -286,8 +293,8 @@ export default async function AdminSubmissionDetail({
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          <div className="bg-white rounded-2xl border border-neutral-200 p-7 shadow-sm hover:shadow-md transition-shadow">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <div className="bg-white rounded-2xl border border-neutral-200 p-4 sm:p-7 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-center gap-3 mb-6 pb-4 border-b-2" style={{ borderColor: BRAND.gold }}>
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -297,15 +304,15 @@ export default async function AdminSubmissionDetail({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
               </div>
-              <h2 className="text-xl font-bold text-neutral-900">Organization Details</h2>
+              <h2 className="text-xl font-bold text-neutral-900">Nominee Details</h2>
             </div>
 
-            <Field label="Organization" value={data.org_name} />
+            <Field label="Organization / Nominee" value={data.org_name} />
             <Field label="Address" value={data.org_address} />
             <Field label="Classification" value={data.classification} />
             <Field label="Website" value={data.website} />
             <Field label="Facebook Page" value={data.facebook_page} />
-            <Field label="Company Description" value={data.company_description} />
+            <Field label="Company / Organization / Nominee Profile" value={data.company_description} />
             <Field label="Full Name" value={data.full_name} />
             <Field label="Position" value={data.position} />
             <Field label="Email" value={data.email} />
@@ -316,7 +323,7 @@ export default async function AdminSubmissionDetail({
             <Field label="Video Link" value={data.video_link} />
           </div>
 
-          <div className="bg-white rounded-2xl border border-neutral-200 p-7 shadow-sm hover:shadow-md transition-shadow">
+          <div className="bg-white rounded-2xl border border-neutral-200 p-4 sm:p-7 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-center gap-3 mb-6 pb-4 border-b-2" style={{ borderColor: BRAND.gold }}>
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -330,9 +337,9 @@ export default async function AdminSubmissionDetail({
             </div>
 
             <FileBlock label="Key Visual" path={data.key_visual_path} signed={keyVisual} />
-            <FileBlock label="Bid Document" path={data.bid_doc_path} signed={bidDoc} />
+            <FileBlock label="Bid Document / Nomination Form" path={data.bid_doc_path} signed={bidDoc} />
             <FileBlock label="Project Document" path={data.project_doc_path} signed={projectDoc} />
-            <FileBlock label="Authorization Form" path={data.authorization_form_doc_path} signed={auth} />
+            <FileBlock label="Authorization Form / Proof of Status" path={data.authorization_form_doc_path} signed={auth} />
             <FileBlock label="Business Permit" path={data.business_permit_path} signed={permit} />
             <FileBlock label="DTI / SEC Permit" path={data.dti_sec_permit_path} signed={dti} />
 
@@ -355,7 +362,7 @@ export default async function AdminSubmissionDetail({
               {supporting.map(({ path, signed }) => (
                 <FileBlock
                   key={path}
-                  label="Supporting File"
+                  label={supportingLabel(path)}
                   path={path}
                   signed={signed}
                 />

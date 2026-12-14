@@ -67,10 +67,10 @@ export default function RegistrationPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-[#052e2b] via-[#063a36] to-[#031f1d]">
+    <main className="min-h-screen flex items-center justify-center p-4 sm:p-6 max-lg:pt-24 bg-gradient-to-br from-[#052e2b] via-[#063a36] to-[#031f1d]">
       <Header variant="minimal" />
       <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl overflow-hidden">
-        <div className="p-8 lg:p-12">
+        <div className="p-5 sm:p-8 lg:p-12">
           <h1 className="font-alviona text-3xl lg:text-4xl text-neutral-900 mb-2">Registration</h1>
           <p className="text-sm text-neutral-600 mb-6">Type your name to find your invitation and confirm your attendance.</p>
 
@@ -109,14 +109,14 @@ export default function RegistrationPage() {
 
           <div className="mt-6">
             {selected ? (
-              <div className="flex items-center justify-between gap-4">
-                <div>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="min-w-0">
                   <p className="text-sm text-neutral-500">Selected</p>
-                  <p className="text-lg font-semibold text-neutral-900">{selected}</p>
+                  <p className="text-lg font-semibold text-neutral-900 wrap-anywhere">{selected}</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <button
-                    className="px-5 py-2 rounded-2xl bg-linear-to-r from-[#D4AF37] to-[#f1d77a] text-neutral-900 font-bold hover:shadow-lg"
+                    className="max-w-full wrap-anywhere px-5 py-2 rounded-2xl bg-linear-to-r from-[#D4AF37] to-[#f1d77a] text-neutral-900 font-bold hover:shadow-lg"
                     onClick={() => confirmRegistration(selected)}
                     disabled={status === "saving"}
                   >
@@ -135,9 +135,9 @@ export default function RegistrationPage() {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
-                  className="px-5 py-2 rounded-2xl bg-linear-to-r from-[#8FC73F] to-[#b5d443] text-neutral-900 font-bold hover:shadow-lg disabled:opacity-50"
+                  className="wrap-anywhere px-5 py-2 rounded-2xl bg-linear-to-r from-[#8FC73F] to-[#b5d443] text-neutral-900 font-bold hover:shadow-lg disabled:opacity-50"
                   onClick={() => confirmRegistration(query)}
                   disabled={!query || status === "saving"}
                 >
