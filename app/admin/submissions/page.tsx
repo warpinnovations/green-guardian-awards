@@ -2,26 +2,18 @@ import Link from "next/link";
 import { supabaseAdmin } from "@/app/lib/supabase/admin";
 import { requireAdmin } from "@/app/lib/requireAdmin";
 import {
-  Hash,
-  Building2,
-  Tag,
   Mail,
   Phone,
-  Calendar,
-  FileText,
   ArrowRight,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  LucideIcon,
-  Layers,
-  User,
+  Inbox,
 } from "lucide-react";
+import AdminHeader from "../AdminHeader";
 import { SubmissionsFilterBar } from "./SubmissionFilterBar";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const BRAND = { green: "#0A2724", gold: "#D4AF37" } as const;
 const PAGE_SIZE = 10;
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -45,25 +37,9 @@ type SearchParams = Promise<{
   search?: string;
 }>;
 
-// ─── Column definitions ───────────────────────────────────────────────────────
+// ─── Columns ──────────────────────────────────────────────────────────────────
 
-type ColumnDef = {
-  key: keyof Submission | "action";
-  label: string;
-  icon: LucideIcon;
-  className?: string;
-};
-
-const COLUMNS: ColumnDef[] = [
-  { key: "reference_id", label: "Reference", icon: Hash, className: "w-36 px-4" },
-  { key: "org_name", label: "Organization", icon: Building2, className: "w-52 px-4" },
-  { key: "award_category", label: "Category", icon: Tag, className: "w-44 px-4" },
-  { key: "classification", label: "Classification", icon: Layers, className: "w-36 px-4" },
-  { key: "full_name", label: "Contact Person", icon: User, className: "w-44 px-4" },
-  { key: "contact_number", label: "Contact", icon: Phone, className: "w-56 px-4" },
-  { key: "created_at", label: "Submitted", icon: Calendar, className: "w-44 px-4" },
-  { key: "action", label: "Action", icon: FileText, className: "w-24 px-4" },
-];
+const COLUMNS = ["Reference", "Organization", "Category", "Contact", "Submitted"];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -87,16 +63,18 @@ function buildPageNumbers(current: number, total: number): (number | "...")[] {
   }, []);
 }
 
-function formatDate(iso: string | null): string {
-  if (!iso) return "—";
-  return new Date(iso).toLocaleString("en-US", {
-    month: "short", day: "numeric", year: "numeric",
-    hour: "2-digit", minute: "2-digit",
-  });
-}
-
 function distinct(values: (string | null)[]): string[] {
   return [...new Set(values.filter((v): v is string => !!v))];
+}
+
+function formatDay(iso: string | null): string {
+  if (!iso) return "—";
+  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function formatTime(iso: string | null): string {
+  if (!iso) return "";
+  return new Date(iso).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
 }
 
 // ─── Supabase queries ─────────────────────────────────────────────────────────
@@ -141,10 +119,12 @@ async function fetchSubmissions({
 
   if (category) query = query.eq("award_category", category);
   if (classification) query = query.eq("classification", classification);
-  if (search)
-    query = query.or(
-      `org_name.ilike.%${search}%,reference_id.ilike.%${search}%,full_name.ilike.%${search}%`
-    );
+  if (search) {
+    // Quoted, so a comma or bracket typed in the box is not read as part of the filter.
+    const term = `"%${search.replace(/[\\"]/g, "\\$&")}%"`;
+    const columns = ["org_name", "reference_id", "full_name", "email"];
+    query = query.or(columns.map((column) => `${column}.ilike.${term}`).join(","));
+  }
 
   return query;
 }
@@ -153,18 +133,16 @@ async function fetchSubmissions({
 
 function TableHeader() {
   return (
-    <thead>
-      <tr style={{ background: `linear-gradient(to right, ${BRAND.green}05, ${BRAND.gold}05)` }}>
-        {COLUMNS.map(({ key, label, icon: Icon, className }) => (
-          <th key={key} className={`${className ?? "px-4"} py-4 text-left`}>
-            <div className="flex items-center gap-2">
-              <Icon className="w-4 h-4 opacity-50" />
-              <span className="text-xs font-bold uppercase tracking-wider" style={{ color: BRAND.green }}>
-                {label}
-              </span>
-            </div>
+    <thead className="bg-cream">
+      <tr>
+        {COLUMNS.map((label) => (
+          <th key={label} className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wider text-gold-ink">
+            {label}
           </th>
         ))}
+        <th className="px-5 py-4">
+          <span className="sr-only">Action</span>
+        </th>
       </tr>
     </thead>
   );
@@ -172,79 +150,48 @@ function TableHeader() {
 
 function TableRow({ row }: { row: Submission }) {
   return (
-    <tr className="border-t border-neutral-100 hover:bg-neutral-50/50 transition-colors group">
-      {/* Reference */}
-      <td className="w-36 px-4 py-4">
-        <div
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-bold text-sm shadow-sm"
-          style={{ backgroundColor: `${BRAND.green}10`, color: BRAND.green, border: `1px solid ${BRAND.green}20` }}
-        >
-          <Hash className="w-3.5 h-3.5" />
+    <tr className="group border-t border-forest/8 align-top transition-colors hover:bg-cream/40">
+      <td className="px-5 py-5">
+        <span className="inline-block whitespace-nowrap rounded-lg border border-forest/10 bg-forest/5 px-2.5 py-1 font-mono text-xs font-semibold">
           {row.reference_id}
-        </div>
+        </span>
       </td>
 
-      {/* Organization */}
-      <td className="w-52 px-4 py-4">
-        <div className="font-semibold text-neutral-900 text-[15px]">{row.org_name}</div>
+      <td className="max-w-64 px-5 py-5">
+        <div className="text-[15px] font-semibold leading-snug wrap-anywhere">{row.org_name}</div>
+        {row.classification && <div className="mt-1 text-xs text-ink/70">{row.classification}</div>}
       </td>
 
-      {/* Category */}
-      <td className="w-44 px-4 py-4">
-        <div
-          className="inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold"
-          style={{ backgroundColor: `${BRAND.gold}20`, color: BRAND.green }}
-        >
+      <td className="max-w-64 px-5 py-5">
+        <span className="inline-block rounded-xl bg-gold/15 px-3 py-1.5 text-xs font-semibold leading-relaxed">
           {row.award_category}
+        </span>
+      </td>
+
+      <td className="px-5 py-5">
+        <div className="text-sm font-medium">{row.full_name || "—"}</div>
+        <div className="mt-1.5 flex items-center gap-2 text-xs text-ink/80">
+          <Phone className="h-3.5 w-3.5 shrink-0 text-gold-ink" />
+          {row.contact_number}
+        </div>
+        <div className="mt-1 flex items-center gap-2 text-xs text-ink/80">
+          <Mail className="h-3.5 w-3.5 shrink-0 text-gold-ink" />
+          <span className="max-w-52 truncate">{row.email || "—"}</span>
         </div>
       </td>
 
-      {/* Classification */}
-      <td className="w-36 px-4 py-4">
-        <div
-          className="inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold"
-          style={{ backgroundColor: `${BRAND.green}10`, color: BRAND.green, border: `1px solid ${BRAND.green}15` }}
-        >
-          {row.classification || "—"}
-        </div>
+      <td className="whitespace-nowrap px-5 py-5">
+        <div className="text-sm">{formatDay(row.created_at)}</div>
+        <div className="mt-1 text-xs text-ink/60">{formatTime(row.created_at)}</div>
       </td>
 
-      {/* Contact Person */}
-      <td className="w-44 px-4 py-4">
-        <div className="flex items-center gap-2 text-neutral-600 text-sm">
-          <User className="w-4 h-4 text-neutral-400" />
-          <span className="truncate max-w-50">{row.full_name || "—"}</span>
-        </div>
-      </td>
-
-      {/* Contact */}
-      <td className="w-56 px-4 py-4">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-neutral-600 text-sm">
-            <Phone className="w-4 h-4 text-neutral-400" />
-            {row.contact_number}
-          </div>
-          <div className="flex items-center gap-2 text-neutral-500 text-xs">
-            <Mail className="w-3.5 h-3.5 text-neutral-400" />
-            <span className="truncate max-w-48">{row.email || "—"}</span>
-          </div>
-        </div>
-      </td>
-
-      {/* Date */}
-      <td className="w-44 px-4 py-4">
-        <div className="text-sm text-neutral-600">{formatDate(row.created_at)}</div>
-      </td>
-
-      {/* Action */}
-      <td className="w-24 px-4 py-4">
+      <td className="px-5 py-5 text-right">
         <Link
           href={`/admin/submissions/${row.id}`}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all group-hover:shadow-md"
-          style={{ backgroundColor: BRAND.green, color: "white" }}
+          className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2 text-sm font-semibold text-cream transition group-hover:bg-gold group-hover:text-forest"
         >
           View
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </td>
     </tr>
@@ -266,38 +213,32 @@ function Pagination({
   }
 
   const pages = buildPageNumbers(currentPage, totalPages);
-  const navBtnBase = "inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border text-sm font-semibold transition-all";
+  const navBtn = "inline-flex items-center gap-1.5 rounded-full border border-forest/15 bg-white px-4 py-2 text-sm font-semibold";
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <nav aria-label="Pagination" className="flex flex-wrap items-center gap-2">
       {currentPage > 1 ? (
-        <Link
-          href={pageHref(currentPage - 1)}
-          className={`${navBtnBase} hover:shadow-sm`}
-          style={{ borderColor: `${BRAND.green}30`, color: BRAND.green, backgroundColor: "white" }}
-        >
-          <ChevronLeft className="w-4 h-4" /> Previous
+        <Link href={pageHref(currentPage - 1)} className={`${navBtn} transition hover:border-gold`}>
+          <ChevronLeft className="h-4 w-4" /> Previous
         </Link>
       ) : (
-        <span className={`${navBtnBase} opacity-30 cursor-not-allowed select-none`} style={{ borderColor: `${BRAND.green}20`, color: BRAND.green }}>
-          <ChevronLeft className="w-4 h-4" /> Previous
+        <span className={`${navBtn} select-none opacity-40`}>
+          <ChevronLeft className="h-4 w-4" /> Previous
         </span>
       )}
 
       <div className="flex flex-wrap items-center gap-1">
         {pages.map((p, idx) =>
           p === "..." ? (
-            <span key={`ellipsis-${idx}`} className="px-2 text-neutral-400 text-sm select-none">…</span>
+            <span key={`ellipsis-${idx}`} className="select-none px-2 text-sm text-ink/50">…</span>
           ) : (
             <Link
               key={p}
               href={pageHref(p)}
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-sm font-semibold transition-all"
-              style={
-                p === currentPage
-                  ? { backgroundColor: BRAND.green, color: "white" }
-                  : { backgroundColor: "white", color: BRAND.green, border: `1px solid ${BRAND.green}20` }
-              }
+              aria-current={p === currentPage ? "page" : undefined}
+              className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition ${
+                p === currentPage ? "bg-forest text-cream" : "border border-forest/15 bg-white hover:border-gold"
+              }`}
             >
               {p}
             </Link>
@@ -306,19 +247,15 @@ function Pagination({
       </div>
 
       {currentPage < totalPages ? (
-        <Link
-          href={pageHref(currentPage + 1)}
-          className={`${navBtnBase} hover:shadow-sm`}
-          style={{ borderColor: `${BRAND.green}30`, color: BRAND.green, backgroundColor: "white" }}
-        >
-          Next <ChevronRight className="w-4 h-4" />
+        <Link href={pageHref(currentPage + 1)} className={`${navBtn} transition hover:border-gold`}>
+          Next <ChevronRight className="h-4 w-4" />
         </Link>
       ) : (
-        <span className={`${navBtnBase} opacity-30 cursor-not-allowed select-none`} style={{ borderColor: `${BRAND.green}20`, color: BRAND.green }}>
-          Next <ChevronRight className="w-4 h-4" />
+        <span className={`${navBtn} select-none opacity-40`}>
+          Next <ChevronRight className="h-4 w-4" />
         </span>
       )}
-    </div>
+    </nav>
   );
 }
 
@@ -327,32 +264,26 @@ function SubmissionCard({ row }: { row: Submission }) {
     <li>
       <Link
         href={`/admin/submissions/${row.id}`}
-        className="block rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm"
+        className="block h-full rounded-2xl border border-forest/10 bg-white p-4 shadow-sm transition hover:border-gold"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-bold wrap-anywhere" style={{ color: BRAND.green }}>
-            {row.reference_id}
+          <span className="font-mono text-xs font-semibold wrap-anywhere">{row.reference_id}</span>
+          <span className="text-xs text-ink/60">
+            {formatDay(row.created_at)} · {formatTime(row.created_at)}
           </span>
-          <span className="text-xs text-neutral-500">{formatDate(row.created_at)}</span>
         </div>
-        <div className="mt-2 font-semibold text-neutral-900 wrap-anywhere">{row.org_name}</div>
-        <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold" style={{ color: BRAND.green }}>
-          <span className="rounded-lg px-2.5 py-1" style={{ backgroundColor: `${BRAND.gold}20` }}>
-            {row.award_category}
-          </span>
-          {row.classification && (
-            <span className="rounded-lg px-2.5 py-1" style={{ backgroundColor: `${BRAND.green}10` }}>
-              {row.classification}
-            </span>
-          )}
-        </div>
-        <div className="mt-3 text-sm text-neutral-600 wrap-anywhere">
+        <div className="mt-3 font-semibold wrap-anywhere">{row.org_name}</div>
+        {row.classification && <div className="text-xs text-ink/70">{row.classification}</div>}
+        <span className="mt-2 inline-block rounded-xl bg-gold/15 px-3 py-1.5 text-xs font-semibold">
+          {row.award_category}
+        </span>
+        <div className="mt-3 text-sm text-ink wrap-anywhere">
           {row.full_name || "—"}
-          <div className="text-neutral-500">{row.contact_number}</div>
-          <div className="text-neutral-500">{row.email || "—"}</div>
+          <div className="text-xs">{row.contact_number}</div>
+          <div className="text-xs">{row.email || "—"}</div>
         </div>
-        <div className="mt-3 flex items-center justify-end gap-1.5 text-sm font-semibold" style={{ color: BRAND.green }}>
-          View <ArrowRight className="w-4 h-4" />
+        <div className="mt-3 flex items-center justify-end gap-1.5 text-sm font-semibold">
+          View <ArrowRight className="h-4 w-4" />
         </div>
       </Link>
     </li>
@@ -391,94 +322,45 @@ export default async function AdminSubmissionsPage({ searchParams }: Props) {
   if (search) activeParams.search = search;
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ background: "linear-gradient(to bottom, #f6f7f8 0%, #ffffff 100%)" }}
-    >
-      {/* Header */}
-      <div
-        className="px-4 sm:px-6 py-6 text-white shadow-lg relative overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${BRAND.green} 0%, #0d3330 100%)` }}
-      >
-        <div className="absolute top-0 right-0 w-64 h-64 opacity-10">
-          <div className="w-full h-full rounded-full" style={{ background: BRAND.gold }} />
-        </div>
-
-        <div className="sm:px-2 mx-auto relative z-10">
-          {/* Title row */}
-          <div className="flex items-center gap-3 mb-2">
-            <div
-              className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg"
-              style={{ backgroundColor: "rgba(255,255,255,0.15)" }}
-            >
-              <FileText className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="text-xs opacity-70 uppercase tracking-wider font-medium">Admin Dashboard</div>
-              <div className="text-3xl font-bold">Submissions</div>
-            </div>
-          </div>
-
-          {/* Stats row */}
-          <div className="flex items-center gap-3 mt-4 flex-wrap">
-            <div
-              className="px-4 py-2 rounded-lg text-sm font-semibold"
-              style={{ backgroundColor: "rgba(255,255,255,0.15)" }}
-            >
-              Total: {count ?? 0}
-            </div>
+    <>
+      <AdminHeader
+        section="submissions"
+        title="Submissions"
+        aside={
+          <div className="flex flex-wrap gap-2 text-sm font-semibold">
+            <span className="rounded-full bg-forest/70 px-4 py-1.5">Total: {count ?? 0}</span>
             {count ? (
-              <div
-                className="px-4 py-2 rounded-lg text-sm font-semibold"
-                style={{ backgroundColor: "rgba(255,255,255,0.10)" }}
-              >
+              <span className="rounded-full bg-forest/70 px-4 py-1.5">
                 Page {currentPage} of {totalPages}
-              </div>
+              </span>
             ) : null}
-            {category && (
-              <div
-                className="px-3 py-2 rounded-lg text-xs font-semibold"
-                style={{ backgroundColor: "rgba(212,175,55,0.25)", color: BRAND.gold }}
-              >
-                Category: {category}
-              </div>
-            )}
-            {classification && (
-              <div
-                className="px-3 py-2 rounded-lg text-xs font-semibold"
-                style={{ backgroundColor: "rgba(212,175,55,0.25)", color: BRAND.gold }}
-              >
-                Classification: {classification}
-              </div>
-            )}
           </div>
+        }
+      >
+        <SubmissionsFilterBar
+          categories={categories}
+          classifications={classifications}
+          activeCategory={category ?? ""}
+          activeClassification={classification ?? ""}
+          activeSearch={search ?? ""}
+        />
+      </AdminHeader>
 
-          {/* Filter bar */}
-          <SubmissionsFilterBar
-            categories={categories}
-            classifications={classifications}
-            activeCategory={category ?? ""}
-            activeClassification={classification ?? ""}
-            activeSearch={search ?? ""}
-          />
-        </div>
-      </div>
-
-      {/* Table */}
-      <div className="mx-auto px-4 sm:px-8 py-6 sm:py-10">
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-10">
         {!count ? (
-          <div className="bg-white rounded-2xl shadow-sm border border-neutral-200 p-8 sm:p-16 text-center text-neutral-500">
+          <div className="rounded-[22px] border-t-4 border-gold bg-white p-8 text-center text-ink shadow-sm sm:p-16">
+            <Inbox className="mx-auto mb-4 h-10 w-10 text-gold" />
             No submissions match your filters.
           </div>
         ) : (
           <>
-            <ul className="space-y-3 md:hidden">
+            <ul className="grid gap-3 md:grid-cols-2 lg:hidden">
               {data?.map((row) => (
                 <SubmissionCard key={row.id} row={row as Submission} />
               ))}
             </ul>
 
-            <div className="hidden md:block bg-white w-full rounded-2xl shadow-sm border border-neutral-200 overflow-hidden">
+            <div className="hidden overflow-hidden rounded-[22px] border-t-4 border-gold bg-white shadow-[0_18px_44px_rgba(10,39,36,0.08)] lg:block">
               <div className="overflow-x-auto">
                 <table className="min-w-full">
                   <TableHeader />
@@ -491,23 +373,15 @@ export default async function AdminSubmissionsPage({ searchParams }: Props) {
               </div>
             </div>
 
-            {/* Footer / Pagination */}
-            <div className="mt-6 flex items-center justify-between gap-4 flex-wrap">
-              <div className="flex items-center gap-2 text-sm text-neutral-500">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>
-                  Showing {from + 1}–{Math.min(to + 1, count)} of {count} submissions
-                </span>
-              </div>
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                searchParams={activeParams}
-              />
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-sm text-ink/70">
+                Showing {from + 1}–{Math.min(to + 1, count)} of {count} submissions
+              </p>
+              <Pagination currentPage={currentPage} totalPages={totalPages} searchParams={activeParams} />
             </div>
           </>
         )}
-      </div>
-    </div>
+      </main>
+    </>
   );
 }

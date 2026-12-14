@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Header from "../../components/Header";
+import { CARD } from "@/app/components/theme";
+import AdminHeader from "../AdminHeader";
 
 interface Registration {
   id: string;
@@ -39,30 +40,41 @@ export default function AdminRegistrationPage() {
   }, []);
 
   return (
-    <main className="min-h-screen p-4 sm:p-6 bg-gray-50">
-      <Header variant="minimal" />
-      <div className="max-w-4xl mx-auto mt-25 bg-white shadow rounded-2xl overflow-hidden">
-        <div className="p-4 sm:p-8">
-          <h1 className="text-2xl sm:text-3xl font-bold mb-4">Registrations</h1>
+    <>
+      <AdminHeader
+        section="registrations"
+        title="Registrations"
+        aside={
+          !loading && !error ? (
+            <span className="rounded-full bg-forest/70 px-4 py-1.5 text-sm font-semibold">
+              Total: {registrations.length}
+            </span>
+          ) : null
+        }
+      />
 
-          {loading && <p>Loading registrations...</p>}
-          {error && <p className="text-red-500">{error}</p>}
+      <main className="mx-auto max-w-4xl px-4 py-6 sm:px-8 sm:py-10">
+        <div className={`${CARD} overflow-hidden`}>
+          {loading && <p className="p-8 text-center text-ink">Loading registrations…</p>}
+          {error && <p role="alert" className="p-8 text-center text-red-600">{error}</p>}
 
-          {!loading && registrations.length === 0 && <p>No registrations yet.</p>}
+          {!loading && !error && registrations.length === 0 && (
+            <p className="p-8 text-center text-ink">No registrations yet.</p>
+          )}
 
           {!loading && registrations.length > 0 && (
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-neutral-200">
-                  <th className="p-2">Name</th>
-                  <th className="p-2">Registered At</th>
+            <table className="w-full border-collapse text-left">
+              <thead className="bg-cream text-[11px] uppercase tracking-wider text-gold-ink">
+                <tr>
+                  <th className="px-4 py-4 sm:px-6">Name</th>
+                  <th className="px-4 py-4 sm:px-6">Registered At</th>
                 </tr>
               </thead>
               <tbody>
                 {registrations.map((reg) => (
-                  <tr key={reg.id} className="border-b border-neutral-100 hover:bg-gray-50">
-                    <td className="p-2 wrap-anywhere">{reg.name}</td>
-                    <td className="p-2">
+                  <tr key={reg.id} className="border-t border-forest/8 transition-colors hover:bg-cream/40">
+                    <td className="px-4 py-4 font-medium wrap-anywhere sm:px-6">{reg.name}</td>
+                    <td className="px-4 py-4 text-sm text-ink sm:px-6">
                       {new Date(reg.created_at).toLocaleString("en-US", {
                         month: "short",
                         day: "numeric",
@@ -77,7 +89,7 @@ export default function AdminRegistrationPage() {
             </table>
           )}
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }

@@ -2,10 +2,11 @@
 
 import React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useTransition } from "react";
+import { useCallback, useRef, useTransition } from "react";
 import { Search, ChevronDown, X, Loader2 } from "lucide-react";
 
-const BRAND = { green: "#0A2724", gold: "#D4AF37" } as const;
+const SELECT =
+  "w-full cursor-pointer appearance-none truncate rounded-full py-2.5 pl-4 pr-10 text-base font-semibold text-forest outline-none transition focus:ring-4 focus:ring-gold/40 sm:w-60 sm:text-sm";
 
 interface Props {
   categories: string[];
@@ -25,6 +26,7 @@ export function SubmissionsFilterBar({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
+  const searchRef = useRef<HTMLInputElement>(null);
 
   // ─── Helpers ──────────────────────────────────────────────────────────────
 
@@ -62,110 +64,75 @@ export function SubmissionsFilterBar({
   );
 
   const handleClearAll = useCallback(() => {
+    // The search box keeps its own text, so empty it by hand.
+    if (searchRef.current) searchRef.current.value = "";
     startTransition(() => router.push("?"));
   }, [router]);
 
   const hasActiveFilters = !!activeCategory || !!activeClassification || !!activeSearch;
 
-  // ─── Shared dropdown styles ───────────────────────────────────────────────
-
-  function dropdownStyle(active: boolean) {
-    return {
-      backgroundColor: active ? BRAND.gold : "rgba(255,255,255,0.12)",
-      border: `1px solid ${active ? BRAND.gold : "rgba(255,255,255,0.2)"}`,
-      color: active ? BRAND.green : "white",
-      minWidth: "180px",
-    };
-  }
-
-  function chevronColor(active: boolean) {
-    return { color: active ? BRAND.green : "rgba(255,255,255,0.6)" };
-  }
-
   return (
-    <div className="flex flex-wrap items-center gap-3 mt-5 relative z-10">
+    <div className="relative z-10 mt-6 flex flex-wrap items-center gap-3">
 
       {/* Search */}
-      <div className="relative w-full sm:w-auto sm:min-w-55 sm:flex-1 sm:max-w-sm">
-        <Search
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-          style={{ color: "rgba(255,255,255,0.45)" }}
-        />
+      <div className="relative w-full sm:w-auto sm:max-w-sm sm:flex-1">
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-forest/50" />
         <input
+          ref={searchRef}
           type="text"
+          aria-label="Search submissions"
           placeholder="Search org, reference, email…"
           defaultValue={activeSearch}
           onChange={handleSearch}
-          className="w-full pl-9 pr-4 py-2 rounded-lg text-base sm:text-sm font-medium placeholder:font-normal outline-none transition-all"
-          style={{
-            backgroundColor: "rgba(255,255,255,0.12)",
-            border: "1px solid rgba(255,255,255,0.2)",
-            color: "white",
-          }}
+          className="w-full rounded-full bg-white py-2.5 pl-11 pr-4 text-base font-medium text-forest outline-none transition placeholder:font-normal placeholder:text-ink/50 focus:ring-4 focus:ring-gold/40 sm:text-sm"
         />
       </div>
 
       {/* Category dropdown */}
       <div className="relative w-full sm:w-auto">
         <select
+          aria-label="Category"
           value={activeCategory}
           onChange={handleCategory}
-          className="w-full appearance-none pl-4 pr-9 py-2 rounded-lg text-base sm:text-sm font-semibold outline-none cursor-pointer transition-all"
-          style={dropdownStyle(!!activeCategory)}
+          className={`${SELECT} ${activeCategory ? "bg-gold" : "bg-white"}`}
         >
           <option value="">All Categories</option>
           {categories.map((cat) => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
         </select>
-        <ChevronDown
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-          style={chevronColor(!!activeCategory)}
-        />
+        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-forest/60" />
       </div>
 
       {/* Classification dropdown */}
       <div className="relative w-full sm:w-auto">
         <select
+          aria-label="Classification"
           value={activeClassification}
           onChange={handleClassification}
-          className="w-full appearance-none pl-4 pr-9 py-2 rounded-lg text-base sm:text-sm font-semibold outline-none cursor-pointer transition-all"
-          style={dropdownStyle(!!activeClassification)}
+          className={`${SELECT} ${activeClassification ? "bg-gold" : "bg-white"}`}
         >
           <option value="">All Classifications</option>
           {classifications.map((cls) => (
             <option key={cls} value={cls}>{cls}</option>
           ))}
         </select>
-        <ChevronDown
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-          style={chevronColor(!!activeClassification)}
-        />
+        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-forest/60" />
       </div>
 
       {/* Clear filters */}
       {hasActiveFilters && (
         <button
           onClick={handleClearAll}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all"
-          style={{
-            backgroundColor: "rgba(255,255,255,0.08)",
-            color: "rgba(255,255,255,0.7)",
-            border: "1px solid rgba(255,255,255,0.15)",
-          }}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/80 transition hover:border-gold hover:text-white"
         >
-          <X className="w-3.5 h-3.5" />
+          <X className="h-3.5 w-3.5" />
           Clear filters
         </button>
       )}
 
       {/* Pending spinner */}
-      {isPending && (
-        <Loader2
-          className="w-4 h-4 animate-spin"
-          style={{ color: "rgba(255,255,255,0.6)" }}
-        />
-      )}
+      {isPending && <Loader2 className="h-4 w-4 animate-spin text-white/60" />}
     </div>
   );
 }
