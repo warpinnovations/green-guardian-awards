@@ -216,14 +216,8 @@ export const TRACKS: Record<TrackId, Track> = {
       label: "Youth Organization",
       nominees:
          "Sangguniang Kabataan (SK) councils and federations, school and campus-based youth organizations, community-based youth groups and volunteer networks, youth-led associations, and church, civic, and NGO youth groups.",
-      eligibility: [
-         "Must be a youth council or youth organization based in Western Visayas (Aklan, Antique, Capiz, Guimaras, Iloilo, or Iloilo City). This includes SK councils and federations, school-based youth organizations, and community or LGU-accredited youth groups.",
-         "Must be youth-led, with the initiative planned and carried out by members aged 15 to 30.",
-         "Must have been active for at least one (1) year.",
-         "Must be in good standing with its school, LGU, or governing body, with no unresolved administrative, financial, or environmental issues.",
-      ],
-      eligibilityPending:
-         "The minimum running period for the nominated initiative is to be announced.",
+      eligibility: [],
+      eligibilityPending: "Eligibility guidelines are to be announced.",
       requirements: [
          "Nomination form, completed and signed by an authorized representative (SK Chairperson, organization president, or adviser).",
          "Organization profile, including the type of organization, location, years active, number of members, and officer details.",
