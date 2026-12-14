@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { supabaseAdmin } from "@/app/lib/supabase/admin";
+import { requireAdmin } from "@/app/lib/requireAdmin";
 import {
   Hash,
   Building2,
@@ -365,6 +366,8 @@ interface Props {
 }
 
 export default async function AdminSubmissionsPage({ searchParams }: Props) {
+  await requireAdmin();
+
   const { page: rawPage, category, classification, search } = await searchParams;
 
   const currentPage = parsePage(rawPage);

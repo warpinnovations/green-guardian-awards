@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { supabaseAdmin } from "@/app/lib/supabase/admin";
+import { ADMIN_COOKIE, isValidAdminSession } from "@/app/lib/adminSession";
 
 export async function POST(req: Request) {
   try {
@@ -26,10 +27,15 @@ export async function POST(req: Request) {
   }
 }
 
-export async function GET(req: Request) {
+export async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url);
     const name = url.searchParams.get("name")?.trim();
+
+    // The full list is for the admin only. The public page may look up one exact name.
+    if (!name && !isValidAdminSession(req.cookies.get(ADMIN_COOKIE)?.value)) {
+      return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+    }
 
     let query = supabaseAdmin.from("registrations").select("*").order("created_at", { ascending: false });
 

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { ADMIN_COOKIE, isValidAdminSession } from "@/app/lib/adminSession";
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -12,9 +13,7 @@ export function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
-  const admin = req.cookies.get("gg_admin")?.value;
-
-  if (admin !== "true") {
+  if (!isValidAdminSession(req.cookies.get(ADMIN_COOKIE)?.value)) {
     return NextResponse.redirect(new URL("/admin/login", req.url));
   }
 

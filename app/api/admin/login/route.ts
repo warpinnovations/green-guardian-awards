@@ -1,20 +1,27 @@
 import { NextResponse } from "next/server";
+import {
+  ADMIN_COOKIE,
+  ADMIN_SESSION_SECONDS,
+  createAdminSession,
+  isAdminPassword,
+} from "@/app/lib/adminSession";
 
 export async function POST(req: Request) {
-  const { password } = await req.json();
+  const body = await req.json().catch(() => null);
+  const session = isAdminPassword(body?.password) ? createAdminSession() : null;
 
-  if (!process.env.ADMIN_PASSWORD || password !== process.env.ADMIN_PASSWORD) {
+  if (!session) {
     return NextResponse.json({ ok: false }, { status: 401 });
   }
 
   const res = NextResponse.json({ ok: true });
 
-  res.cookies.set("gg_admin", "true", {
+  res.cookies.set(ADMIN_COOKIE, session, {
     httpOnly: true,
     secure: true,
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 8,
+    maxAge: ADMIN_SESSION_SECONDS,
   });
 
   return res;

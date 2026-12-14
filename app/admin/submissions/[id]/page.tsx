@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { supabaseAdmin } from "@/app/lib/supabase/admin";
+import { requireAdmin } from "@/app/lib/requireAdmin";
 import Image from "next/image";
 
 
@@ -194,6 +195,8 @@ export default async function AdminSubmissionDetail({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
+
   const { id } = await params;
 
   const { data, error } = await supabaseAdmin
