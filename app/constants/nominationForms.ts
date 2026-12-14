@@ -50,6 +50,8 @@ export type NominationForm = {
    bidUploads: UploadField[];
    /** Ask whether any submitted photo or video shows someone under 18. */
    asksAboutMinors: boolean;
+   /** No self-nomination: the nominator confirms that the nominee consents. */
+   thirdPartyOnly?: boolean;
 };
 
 const option = (value: string, label = value) => ({ value, label });
@@ -90,6 +92,7 @@ export const NOMINATION_FORMS: Record<TrackId, NominationForm> = {
          option("Component City"),
          option("Municipality"),
          option("Highly Urbanized City"),
+         option("Barangay (Iloilo City)"),
       ],
       descriptionLabel: "Brief Project Description",
       nominatorUploads: [
@@ -112,8 +115,8 @@ export const NOMINATION_FORMS: Record<TrackId, NominationForm> = {
    },
    individual: {
       orgNameLabel: "Name of Nominee",
-      fullNameLabel: "Full Name of Nominator or Contact Person",
-      positionLabel: "Relationship to Nominee (write \"Self\" if you are the nominee)",
+      fullNameLabel: "Full Name of Nominator (not the nominee)",
+      positionLabel: "Relationship to Nominee",
       classifications: [
          option("Farmer or Fisherfolk"),
          option("Community Leader or Volunteer"),
@@ -126,7 +129,7 @@ export const NOMINATION_FORMS: Record<TrackId, NominationForm> = {
       nominatorUploads: [],
       bidUploads: [
          KEY_VISUAL,
-         NOMINATION_FORM,
+         { ...NOMINATION_FORM, hint: "Completed by the third-party nominator, with the nominee's consent." },
          PROJECT_DOCUMENTATION,
          {
             key: "endorsement_document",
@@ -138,6 +141,7 @@ export const NOMINATION_FORMS: Record<TrackId, NominationForm> = {
          GUARDIAN_CONSENT,
       ],
       asksAboutMinors: true,
+      thirdPartyOnly: true,
    },
    youth: {
       orgNameLabel: "Name of Youth Council or Organization",

@@ -34,7 +34,7 @@ const faqs: FAQ[] = [
       {
         main: SUBMISSIONS_OPEN
           ? "Nominations are open in five tracks:"
-          : `${SUBMISSIONS_CLOSED_NOTICE}. When they open, there will be five tracks:`,
+          : `${SUBMISSIONS_CLOSED_NOTICE}. There will be five tracks:`,
         sub: TRACK_LIST.map((track) => `${track.title}: ${track.nominees}`),
       },
     ],
@@ -54,10 +54,18 @@ const faqs: FAQ[] = [
     question: "Can we submit a project that has already won another award?",
     answer: [
       {
-        main: "For MSMEs and large corporations, no: entries must not have received recognition from any regional, national, or international award-giving body.",
+        main: "For LGUs, MSMEs and large corporations, no: entries must not have received recognition from any regional, national, or international award-giving body.",
       },
       {
-        main: "Guidelines on prior recognition for the other tracks are to be announced.",
+        main: "Guidelines on prior recognition for individuals and youth organizations are to be announced.",
+      },
+    ],
+  },
+  {
+    question: "Are MSMEs and large corporations judged separately?",
+    answer: [
+      {
+        main: "Yes. They compete for the same three awards, but each group is judged on its own, with one winner per award in each group.",
       },
     ],
   },

@@ -16,6 +16,7 @@ import {
    JUDGING_CRITERIA,
    MAJOR_AWARDS,
    PRIMER_FILE,
+   SUBMISSIONS_OPENING,
    TRACKS,
    TRACK_LIST,
 } from "../../app/constants/awards.ts";
@@ -81,6 +82,7 @@ sustainability across the region.</p>
 <p>The Awards serve as a platform to showcase best practices, inspire innovative solutions, and promote a
 collaborative approach to sustainable development, highlighting initiatives where communities are central and
 active partners.</p>
+<p><b>Nominations open in ${SUBMISSIONS_OPENING}.</b></p>
 
 <h3>PRIMARY GOAL AND OBJECTIVES</h3>
 <p>To recognize, celebrate, and scale local sustainability initiatives by connecting LGUs, businesses, and
@@ -115,7 +117,7 @@ ${section(
 
 ${section(
    "CATEGORIES 2 AND 3: MSMEs &amp; LARGE CORPORATIONS",
-   "<p>MSMEs and Large Corporations compete for the same three awards.</p>",
+   "<p>MSMEs and Large Corporations compete for the same three awards, but each group is judged separately, with one winner per award in each group.</p>",
    eligibility(businessLines()),
    requirements(TRACKS.msme),
    box("SPECIAL AWARDS", ...TRACKS.msme.awards.map(awardRow)),

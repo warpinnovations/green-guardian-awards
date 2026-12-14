@@ -52,6 +52,7 @@ type FormErrorKey =
    | UploadKey
    | "includesMinors"
    | "guardianConsentConfirmed"
+   | "nomineeConsentConfirmed"
    | "termsAccepted"
    | "infoCertified"
    | "dataPrivacyConcerns";
@@ -108,6 +109,7 @@ function EntrySubmission({ searchParams }: PageProps) {
    const [termsAccepted, setTermsAccepted] = useState(false);
    const [infoCertified, setInfoCertified] = useState(false);
    const [guardianConsentConfirmed, setGuardianConsentConfirmed] = useState(false);
+   const [nomineeConsentConfirmed, setNomineeConsentConfirmed] = useState(false);
    const [includesMinors, setIncludesMinors] = useState<boolean | null>(null);
    const [isSubmitting, setIsSubmitting] = useState(false);
    const [submissionCompleted, setSubmissionCompleted] = useState(false);
@@ -160,6 +162,9 @@ function EntrySubmission({ searchParams }: PageProps) {
       if (!entry.supportingDocument?.length) e.supportingDocument = "Please upload at least one supporting document.";
 
       // Consents
+      if (form.thirdPartyOnly && !nomineeConsentConfirmed) {
+         e.nomineeConsentConfirmed = "Please confirm the nominee's consent.";
+      }
       if (!infoCertified) e.infoCertified = "Please check the certification box.";
       if (!termsAccepted) e.termsAccepted = "Please check the consent box.";
       if (!guardianConsentConfirmed) e.guardianConsentConfirmed = "Please check the guardian consent box.";
@@ -320,6 +325,7 @@ function EntrySubmission({ searchParams }: PageProps) {
                track: trackId,
                includes_minors: includesMinors === true,
                guardian_consent_confirmed: guardianConsentConfirmed,
+               nominee_consent_confirmed: nomineeConsentConfirmed,
 
                org_name: entry.orgName,
                org_address: entry.orgAddress,
@@ -375,6 +381,7 @@ function EntrySubmission({ searchParams }: PageProps) {
                setTermsAccepted(false);
                setInfoCertified(false);
                setGuardianConsentConfirmed(false);
+               setNomineeConsentConfirmed(false);
                setSubmissionCompleted(true);
             })
             .catch(() => {
@@ -838,6 +845,28 @@ function EntrySubmission({ searchParams }: PageProps) {
                {/* Consents */}
                <div id="field-infoCertified">
                   <div className={`${CARD} flex flex-col px-4 py-6 sm:px-8`}>
+                     {form.thirdPartyOnly && (
+                        <label className="flex cursor-pointer items-start gap-3 mb-3" id="field-nomineeConsentConfirmed">
+                           <input
+                              type="checkbox"
+                              className="mt-0.5 h-5 w-5 shrink-0 rounded accent-forest"
+                              checked={nomineeConsentConfirmed}
+                              onChange={(e) => {
+                                 setNomineeConsentConfirmed(e.target.checked);
+                                 clearError("nomineeConsentConfirmed");
+                              }}
+                           />
+                           <div>
+                              <p className="text-sm uppercase font-semibold">
+                                 *I am not the nominee, and the nominee has consented to this nomination.
+                              </p>
+                              {showError("nomineeConsentConfirmed") && (
+                                 <p className="text-red-700 text-xs mt-1">{errors.nomineeConsentConfirmed}</p>
+                              )}
+                           </div>
+                        </label>
+                     )}
+
                      <label className="flex cursor-pointer items-start gap-3">
                         <input
                            type="checkbox"

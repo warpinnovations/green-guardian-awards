@@ -11,6 +11,7 @@ type CreateBidEntryBody = {
   track: string;
   includes_minors?: boolean;
   guardian_consent_confirmed: boolean;
+  nominee_consent_confirmed?: boolean; // individual nominations only
 
   org_name: string;
   org_address: string;
@@ -61,6 +62,7 @@ export async function POST(req: Request) {
       track,
       includes_minors,
       guardian_consent_confirmed,
+      nominee_consent_confirmed,
       org_name,
       org_address,
       classification,
@@ -124,6 +126,13 @@ export async function POST(req: Request) {
     ) {
       return NextResponse.json(
         { error: "The track, award category or classification is not valid." },
+        { status: 400 },
+      );
+    }
+
+    if (NOMINATION_FORMS[track].thirdPartyOnly && nominee_consent_confirmed !== true) {
+      return NextResponse.json(
+        { error: "The nominee's consent to this nomination is required." },
         { status: 400 },
       );
     }
