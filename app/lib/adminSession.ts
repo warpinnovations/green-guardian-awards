@@ -7,6 +7,7 @@ export const ADMIN_SESSION_SECONDS = 60 * 60 * 8;
 
 // Built from values the hosting already has, so there is no extra secret to set up.
 // Changing ADMIN_PASSWORD signs everyone out. If either value is missing, nobody gets in.
+// The sign-in values live in the environment only: this repository is public.
 function signingKey() {
    const password = process.env.ADMIN_PASSWORD;
    const secret = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -23,9 +24,16 @@ function safeEqual(a: string, b: string) {
    return timingSafeEqual(digest(a), digest(b));
 }
 
-export function isAdminPassword(password: unknown) {
-   const expected = process.env.ADMIN_PASSWORD;
-   return !!expected && typeof password === "string" && safeEqual(password, expected);
+export function isAdminLogin(email: unknown, password: unknown) {
+   const expectedEmail = process.env.ADMIN_EMAIL;
+   const expectedPassword = process.env.ADMIN_PASSWORD;
+   if (!expectedEmail || !expectedPassword) return false;
+   if (typeof email !== "string" || typeof password !== "string") return false;
+
+   // Check both before answering, so the timing does not show which one was wrong.
+   const emailMatches = safeEqual(email.trim().toLowerCase(), expectedEmail.trim().toLowerCase());
+   const passwordMatches = safeEqual(password, expectedPassword);
+   return emailMatches && passwordMatches;
 }
 
 export function createAdminSession() {

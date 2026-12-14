@@ -3,12 +3,12 @@ import {
   ADMIN_COOKIE,
   ADMIN_SESSION_SECONDS,
   createAdminSession,
-  isAdminPassword,
+  isAdminLogin,
 } from "@/app/lib/adminSession";
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
-  const session = isAdminPassword(body?.password) ? createAdminSession() : null;
+  const session = isAdminLogin(body?.email, body?.password) ? createAdminSession() : null;
 
   if (!session) {
     return NextResponse.json({ ok: false }, { status: 401 });
