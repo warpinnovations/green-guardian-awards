@@ -82,11 +82,11 @@ export default function HeroSection() {
                </p>
                <Image src="/logos/jci-logo.png" alt="JCI Philippines" width={112} height={56} className="h-11 w-auto" />
                <Image
-                  src="/logos/jci-regatta-2026-white.png"
-                  alt="Regatta 2026 All Aboard"
-                  width={121}
+                  src="/logos/regatta-one-north-star-white.png"
+                  alt="Regatta: One North Star"
+                  width={134}
                   height={56}
-                  className="h-11 w-auto"
+                  className="h-14 w-auto"
                />
             </div>
          </div>
