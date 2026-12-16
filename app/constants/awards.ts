@@ -263,13 +263,13 @@ export function isTrackId(value: unknown): value is TrackId {
 export const JUDGING_CRITERIA = [
    {
       name: "Impact",
-      weight: 40,
+      weight: 35,
       looksFor:
          "Measurable results. Quantifiable data on waste reduction, energy saved, carbon emissions avoided, number of people engaged, etc.",
    },
    {
       name: "Sustainability and Replicability",
-      weight: 25,
+      weight: 30,
       looksFor:
          "The long-term viability of the project without constant external funding and its potential to be successfully implemented in other localities or industries.",
    },
