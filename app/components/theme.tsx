@@ -17,18 +17,30 @@ export function GoldRule() {
    );
 }
 
+// The cover art's glows, drawn by the browser so they stay smooth at any height.
+const COVER_GRADIENT = [
+   "radial-gradient(100% 45% at 100% 0%, rgba(63,190,100,0.85), rgba(25,130,72,0.45) 40%, transparent 75%)",
+   "radial-gradient(70% 35% at 0% 0%, rgba(70,92,60,0.7), transparent 70%)",
+   "radial-gradient(75% 45% at 0% 68%, rgba(18,98,60,0.75), transparent 70%)",
+   "radial-gradient(80% 35% at 100% 100%, rgba(52,80,56,0.75), transparent 70%)",
+].join(", ");
+
 /** The dark green gradient from the cover art. */
 export function CoverBackdrop({ priority = false, className = "" }: { priority?: boolean; className?: string }) {
    return (
-      <Image
-         src="/theme/cover-bg.jpg"
-         alt=""
-         fill
-         loading="eager"
-         fetchPriority={priority ? "high" : "auto"}
-         sizes="100vw"
-         className={`object-cover ${className}`}
-      />
+      <>
+         {/* Tall screens stretch the image until its grain turns into blocks, so phones and tablets get CSS. */}
+         <div aria-hidden="true" style={{ backgroundImage: COVER_GRADIENT }} className="absolute inset-0 bg-forest lg:hidden" />
+         <Image
+            src="/theme/cover-bg.jpg"
+            alt=""
+            fill
+            loading="eager"
+            fetchPriority={priority ? "high" : "auto"}
+            sizes="(min-width: 1024px) 100vw, 1px"
+            className={`hidden object-cover lg:block ${className}`}
+         />
+      </>
    );
 }
 

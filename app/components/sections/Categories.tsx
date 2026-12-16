@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import TrackIcon from "../TrackIcon";
 import { CoverBackdrop, LeafRing, SectionHeading } from "../theme";
 import { MAJOR_AWARDS, TRACKS, type Award, type TrackId } from "@/app/constants/awards";
 
-const SPECIAL_AWARD_TRACKS: TrackId[] = ["lgu", "msme", "large-corporation"];
+// `tab` is the short name on the tabs that phones and tablets get.
+const SPECIAL_AWARD_TRACKS: { id: TrackId; tab: string }[] = [
+   { id: "lgu", tab: "LGU" },
+   { id: "msme", tab: "MSME" },
+   { id: "large-corporation", tab: "Large Corp" },
+];
 const MAJOR_AWARD_TRACKS: TrackId[] = ["individual", "youth"];
 
 function AwardItem({
@@ -65,6 +70,16 @@ function AwardItem({
 
 export default function CategoriesSection() {
    const [openId, setOpenId] = useState<string | null>(null);
+   const [activeTrack, setActiveTrack] = useState<TrackId>(SPECIAL_AWARD_TRACKS[0].id);
+
+   const moveTab = (event: KeyboardEvent, from: number) => {
+      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      event.preventDefault();
+      const { id } = SPECIAL_AWARD_TRACKS[(from + step + SPECIAL_AWARD_TRACKS.length) % SPECIAL_AWARD_TRACKS.length];
+      setActiveTrack(id);
+      document.getElementById(`tab-${id}`)?.focus();
+   };
 
    const item = (key: string, award: Award) => (
       <AwardItem
@@ -89,12 +104,43 @@ export default function CategoriesSection() {
          <div className="relative mx-auto w-full px-4 lg:max-w-7xl">
             <SectionHeading title="Award Categories" tone="dark" center />
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mt-10 items-start">
-               {SPECIAL_AWARD_TRACKS.map((trackId) => (
-                  <div key={trackId} className="flex flex-col gap-4">
-                     {heading(trackId)}
+            {/* The three columns stack on narrow screens, so those show one track at a time. */}
+            <div role="tablist" aria-label="Award categories" className="mx-auto mt-10 flex max-w-xl gap-2 lg:hidden">
+               {SPECIAL_AWARD_TRACKS.map(({ id, tab }, i) => {
+                  const selected = id === activeTrack;
+                  return (
+                     <button
+                        key={id}
+                        id={`tab-${id}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        aria-controls={`awards-${id}`}
+                        tabIndex={selected ? 0 : -1}
+                        onClick={() => setActiveTrack(id)}
+                        onKeyDown={(event) => moveTab(event, i)}
+                        className={`flex-1 cursor-pointer whitespace-nowrap rounded-full border px-2 py-3 text-sm font-bold transition ${
+                           selected ? "border-gold bg-gold-light text-forest" : "border-gold/45 bg-forest/55 text-white"
+                        }`}
+                     >
+                        {tab}
+                     </button>
+                  );
+               })}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mt-8 lg:mt-10 items-start">
+               {SPECIAL_AWARD_TRACKS.map(({ id }) => (
+                  <div
+                     key={id}
+                     id={`awards-${id}`}
+                     role="tabpanel"
+                     aria-labelledby={`tab-${id}`}
+                     className={`${id === activeTrack ? "flex" : "hidden lg:flex"} flex-col gap-4`}
+                  >
+                     {heading(id)}
                      <div className="flex flex-col gap-3 mt-4">
-                        {TRACKS[trackId].awards.map((award) => item(`${trackId}-${award.title}`, award))}
+                        {TRACKS[id].awards.map((award) => item(`${id}-${award.title}`, award))}
                      </div>
                   </div>
                ))}
