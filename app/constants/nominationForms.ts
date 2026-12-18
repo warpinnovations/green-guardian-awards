@@ -50,6 +50,8 @@ export type NominationForm = {
    bidUploads: UploadField[];
    /** Ask whether any submitted photo or video shows someone under 18. */
    asksAboutMinors: boolean;
+   /** The general supporting-documents upload is optional, and names only this item. */
+   supportingDocsOptional?: { hint: string };
    /** No self-nomination: the nominator confirms that the nominee consents. */
    thirdPartyOnly?: boolean;
 };
@@ -75,12 +77,10 @@ const BUSINESS_FIELDS = {
    positionLabel: "Position/Designation",
    profileLabel: "Company Description",
    descriptionLabel: "Brief Project Description",
-   nominatorUploads: [
-      { key: "business_permit_document", label: "Business Permit", kind: "pdfOrImage", required: true },
-      { key: "dti_sec_document", label: "SEC/DTI Permit", kind: "pdfOrImage", required: true },
-   ] as UploadField[],
+   nominatorUploads: [] as UploadField[],
    bidUploads: [KEY_VISUAL, BID_DOCUMENT, PROJECT_DOCUMENTATION],
    asksAboutMinors: false,
+   supportingDocsOptional: { hint: "(Upload your CSR report, if available.)" },
 };
 
 export const NOMINATION_FORMS: Record<TrackId, NominationForm> = {
@@ -137,9 +137,8 @@ export const NOMINATION_FORMS: Record<TrackId, NominationForm> = {
             required: false,
             hint: "From a community leader, LGU official, school head, or partner organization.",
          },
-         GUARDIAN_CONSENT,
       ],
-      asksAboutMinors: true,
+      asksAboutMinors: false,
       thirdPartyOnly: true,
    },
    youth: {

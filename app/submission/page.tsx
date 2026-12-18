@@ -159,7 +159,9 @@ function EntrySubmission({ searchParams }: PageProps) {
          }
          requireUpload(field);
       });
-      if (!entry.supportingDocument?.length) e.supportingDocument = "Please upload at least one supporting document.";
+      if (!form.supportingDocsOptional && !entry.supportingDocument?.length) {
+         e.supportingDocument = "Please upload at least one supporting document.";
+      }
 
       // Consents
       if (form.thirdPartyOnly && !nomineeConsentConfirmed) {
@@ -800,7 +802,7 @@ function EntrySubmission({ searchParams }: PageProps) {
                      )}
 
                      <label className="lg:text-base text-md text-forest font-semibold my-2">
-                        *Upload Supporting Document(s)
+                        {form.supportingDocsOptional ? "Upload Supporting Document(s) (if available)" : "*Upload Supporting Document(s)"}
                      </label>
 
                      <div id="field-supportingDocument">
@@ -819,10 +821,9 @@ function EntrySubmission({ searchParams }: PageProps) {
                      </div>
 
                      <span className="text-ink max-w-3xl text-[13px] sm:text-justify italic">
-                        (Upload any documents that verify your initiative and demonstrate its implementation and impact. These
-                        may include: Certificates, permits, or clearances from relevant government agencies, Program reports or
-                        monitoring data showing results and outcomes, MOUs, participation logs, or testimonials, Official
-                        resolutions or ordinances authorizing or supporting the initiative, Any other relevant documentation.)
+                        {form.supportingDocsOptional
+                           ? form.supportingDocsOptional.hint
+                           : "(Upload any documents that verify your initiative and demonstrate its implementation and impact. These may include: Certificates, permits, or clearances from relevant government agencies, Program reports or monitoring data showing results and outcomes, MOUs, participation logs, or testimonials, Official resolutions or ordinances authorizing or supporting the initiative, Any other relevant documentation.)"}
                      </span>
 
                      <div className="flex flex-col gap-2 mt-2">
