@@ -9,7 +9,7 @@ import {
   SUBMISSIONS_OPEN,
   TRACK_LIST,
 } from "@/app/constants/awards";
-import { CoverBackdrop } from "../theme";
+import { GreenBackdrop } from "../theme";
 
 type FAQ = {
   question: string;
@@ -162,7 +162,7 @@ export default function FAQSection() {
 
   return (
     <section id="top" className="flex relative min-h-screen overflow-hidden lg:pb-10 lg:pt-32 py-20">
-      <CoverBackdrop />
+      <GreenBackdrop />
 
       <div className="lg:grid lg:grid-cols-[1fr_3fr] items-center relative mx-auto w-full lg:px-20 px-4 lg:gap-10">
         <h2 className="font-alviona lg:text-5xl text-4xl lg:text-start text-center text-cream lg:-mt-32 lg:mb-8 mb-10">

@@ -44,41 +44,147 @@ export function CoverBackdrop({ priority = false, className = "" }: { priority?:
    );
 }
 
-// One patch of glitter at a fixed size, so tall sections do not blow it up.
-function Glitter({ className, eager = false }: { className: string; eager?: boolean }) {
+/**
+ * The hero's backdrop: the cover gradient, a faint leaf pattern and the glass frame.
+ * Desktop gets the whole frame as one image. Phones get a piece in two corners, so the
+ * frame never sits behind the text, and the CSS gradient, because a stretched image goes blocky.
+ */
+export function HeroBackdrop() {
+   // Each image loads at 1px where it is hidden, so phones skip the desktop files and the reverse.
+   const desktop = "(min-width: 1024px) 100vw, 1px";
+   const phone = "(min-width: 1024px) 1px, 420px";
    return (
-      <div aria-hidden="true" className={`absolute inset-x-0 h-[min(100%,960px)] ${className}`}>
+      <>
+         <Image src="/theme/hero-bg.jpg" alt="" fill loading="eager" fetchPriority="high" sizes={desktop} className="hidden object-cover lg:block" />
+         <div aria-hidden="true" style={{ backgroundImage: COVER_GRADIENT }} className="absolute inset-0 bg-forest lg:hidden" />
+         <Image src="/theme/hero-leaf-pattern.webp" alt="" fill loading="eager" sizes="100vw" className="object-cover opacity-10" />
+         <Image src="/theme/hero-glass.webp" alt="" fill loading="eager" sizes={desktop} className="hidden object-cover lg:block" />
          <Image
-            src="/HeroSectionBg.png"
+            src="/theme/hero-glass-left.webp"
+            alt=""
+            width={800}
+            height={900}
+            loading="eager"
+            sizes={phone}
+            className="absolute left-0 -top-[4%] h-[50%] -translate-x-[45%] w-auto max-w-none opacity-90 [mask-image:linear-gradient(to_bottom,black_55%,transparent)] lg:hidden"
+         />
+         <Image
+            src="/theme/hero-glass-right.webp"
+            alt=""
+            width={800}
+            height={899}
+            loading="eager"
+            sizes={phone}
+            className="absolute right-0 -bottom-[4%] h-[50%] translate-x-[45%] w-auto max-w-none opacity-90 [mask-image:linear-gradient(to_top,black_55%,transparent)] lg:hidden"
+         />
+      </>
+   );
+}
+
+/** One green swirl hugging a corner of a white section. Most of it bleeds off the edge, clear of the content. */
+export function Swirl({ side, edge, eager = false }: { side: "left" | "right"; edge: "top" | "bottom"; eager?: boolean }) {
+   const sideClass =
+      side === "left" ? "left-0 -translate-x-[18%]" : "right-0 translate-x-[18%]";
+   const edgeClass = edge === "top" ? "top-0" : "bottom-0 -scale-y-100";
+
+   return (
+      <Image
+         src={side === "left" ? "/theme/swirl-left.webp" : "/theme/swirl-right.webp"}
+         alt=""
+         aria-hidden="true"
+         width={800}
+         height={900}
+         loading={eager ? "eager" : "lazy"}
+         sizes="(min-width: 768px) 420px, 280px"
+         className={`pointer-events-none absolute h-[min(36%,280px)] w-auto max-w-none opacity-60 [mask-image:linear-gradient(to_bottom,black_45%,transparent_80%)] md:h-[min(46%,420px)] md:opacity-90 ${sideClass} ${edgeClass}`}
+      />
+   );
+}
+
+/**
+ * The green sections' backdrop: the hero's gradient, a faint leaf pattern and glass in the corners.
+ * `banner` is for short title bands, where the glass sits on both sides.
+ */
+export function GreenBackdrop({ banner = false, priority = false }: { banner?: boolean; priority?: boolean }) {
+   const desktop = "(min-width: 1024px) 100vw, 1px";
+   const glassClass = banner
+      ? "top-1/2 h-[230%] -translate-y-1/2 opacity-80 max-sm:h-[150%] max-sm:opacity-55"
+      : "h-[min(24%,300px)] opacity-50 md:h-[min(38%,440px)] md:opacity-70 [mask-image:linear-gradient(to_bottom,black_50%,transparent)]";
+
+   return (
+      <>
+         <Image
+            src="/theme/hero-bg.jpg"
+            alt=""
+            fill
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            sizes={desktop}
+            className="hidden object-cover lg:block"
+         />
+         <div aria-hidden="true" style={{ backgroundImage: COVER_GRADIENT }} className="absolute inset-0 bg-forest lg:hidden" />
+         <Image
+            src="/theme/hero-leaf-pattern.webp"
+            alt=""
+            fill
+            loading={priority ? "eager" : "lazy"}
+            sizes="100vw"
+            className="object-cover opacity-[0.07]"
+         />
+         <Image
+            src="/theme/hero-glass-left.webp"
+            alt=""
+            width={800}
+            height={900}
+            loading={priority ? "eager" : "lazy"}
+            sizes="(min-width: 768px) 520px, 360px"
+            className={`pointer-events-none absolute left-0 w-auto max-w-none ${banner ? "-translate-x-[15%] max-sm:-translate-x-[28%]" : "-translate-x-[15%] -top-[2%]"} ${glassClass}`}
+         />
+         <Image
+            src="/theme/hero-glass-right.webp"
+            alt=""
+            width={800}
+            height={899}
+            loading={priority ? "eager" : "lazy"}
+            sizes="(min-width: 768px) 520px, 360px"
+            className={`pointer-events-none absolute right-0 w-auto max-w-none ${banner ? "translate-x-[15%] max-sm:translate-x-[28%]" : "translate-x-[15%] -bottom-[2%] [mask-image:linear-gradient(to_top,black_55%,transparent)]"} ${glassClass}`}
+         />
+      </>
+   );
+}
+
+// The leaf line pattern in gold, at a fixed height so tall sections do not blow it up. Strongest on the right.
+function GoldPattern({ edge, eager = false }: { edge: "top" | "bottom"; eager?: boolean }) {
+   return (
+      <div
+         aria-hidden="true"
+         className={`absolute inset-x-0 h-[min(100%,960px)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] ${
+            edge === "top" ? "top-0" : "bottom-0 -scale-y-100"
+         }`}
+      >
+         <Image
+            src="/theme/hero-leaf-pattern.webp"
             alt=""
             fill
             sizes="100vw"
             loading={eager ? "eager" : "lazy"}
-            className="object-cover object-right opacity-60"
+            className="object-cover object-right opacity-40 [filter:brightness(0.62)_saturate(2.2)_hue-rotate(-20deg)] [mask-image:linear-gradient(to_left,black_15%,transparent_75%)] md:opacity-55"
          />
       </div>
    );
 }
 
-/** White with gold glitter. `both` adds glitter to opposite corners of a tall section. */
+/**
+ * White with the gold leaf line pattern and a green swirl in two opposite corners (bottom-left, top-right).
+ * `both` is for tall sections: the pattern repeats at the bottom.
+ */
 export function GoldBackdrop({ corners = "right", eager = false }: { corners?: "right" | "both"; eager?: boolean }) {
-   if (corners === "both") {
-      return (
-         <>
-            <Glitter className="top-0 -scale-x-100 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
-            <Glitter className="bottom-0 [mask-image:linear-gradient(to_top,black_55%,transparent)]" />
-            <div aria-hidden="true" className="absolute inset-0 bg-white/60" />
-         </>
-      );
-   }
-
    return (
       <>
-         <Glitter eager={eager} className="top-0 [mask-image:linear-gradient(to_bottom,black_75%,transparent)]" />
-         <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-white/85 md:bg-transparent md:bg-linear-to-r md:from-white/95 md:via-white/80 md:to-white/20"
-         />
+         <GoldPattern edge="top" eager={eager} />
+         {corners === "both" && <GoldPattern edge="bottom" />}
+         <Swirl side="left" edge="bottom" eager={eager} />
+         <Swirl side="right" edge="top" eager={eager} />
       </>
    );
 }
@@ -132,13 +238,9 @@ export function SectionHeading({
 
 /** Title band for inner pages. Its top padding clears the fixed header. */
 export function PageBanner({ eyebrow, title }: { eyebrow: string; title: string }) {
-   const ring = "top-1/2 w-[520px] -translate-y-1/2 opacity-[0.12]";
-
    return (
-      <div className="relative overflow-hidden bg-forest px-5 pt-28 pb-10 text-center sm:pt-36 sm:pb-12">
-         <CoverBackdrop priority className="object-top" />
-         <LeafRing className={`${ring} -left-[400px]`} />
-         <LeafRing className={`${ring} -right-[400px] rotate-180`} />
+      <div data-banner className="relative overflow-hidden bg-forest px-5 pt-28 pb-10 text-center sm:pt-36 sm:pb-12">
+         <GreenBackdrop banner priority />
          <div className="relative mx-auto max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold-light">{eyebrow}</p>
             <h1 className="font-alviona mt-3 text-3xl leading-tight text-cream sm:text-5xl">{title}</h1>

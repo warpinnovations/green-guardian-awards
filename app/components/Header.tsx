@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import ColoredLogo from "@/public/logos/asset-colored.png";
+import GGALogo from "@/public/logos/gga-logo-recolored.png";
 import DGLogo from "@/public/logos/dg-logo-black.png";
 import { PRIMER_FILE, SUBMISSIONS_OPEN } from "@/app/constants/awards";
 
@@ -27,22 +27,14 @@ export default function Header({ variant = "full" }: HeaderProps) {
                   />
                </Link>
 
-               {/* RIGHT — GREEN GUARDIAN */}
-               <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
+               {/* CENTER — GREEN GUARDIAN */}
+               <Link href="/" className="flex min-w-0 items-center">
                   <Image
-                     src={ColoredLogo}
+                     src={GGALogo}
                      alt="Green Guardian Awards"
-                     className="h-7 sm:h-8 lg:h-10 w-auto shrink-0 object-contain"
-                     height={40}
+                     className="h-11 sm:h-14 w-auto shrink-0 object-contain"
                      priority
                   />
-                  <p
-                     className={`font-alviona text-[13px] sm:text-[15px] lg:text-xl font-semibold text-[#eefaf5] leading-tight ${
-                        variant === "full" ? "hidden min-[360px]:block" : ""
-                     }`}
-                  >
-                     Green Guardian Awards
-                  </p>
                </Link>
 
                {/* CTA BUTTONS (only in full mode) */}

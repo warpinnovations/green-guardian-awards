@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import DGLogo from "../../../public/logos/dg-logo-black.png";
-import { CoverBackdrop, GOLD_BUTTON, LeafRing } from "../theme";
+import { GOLD_BUTTON, HeroBackdrop } from "../theme";
 import {
    PRIMER_FILE,
    SLOGAN,
@@ -10,8 +10,6 @@ import {
    SUBMISSIONS_OPEN,
    TAGLINE,
 } from "@/app/constants/awards";
-
-const RING = "top-1/2 w-[520px] -translate-y-1/2 opacity-[0.12] md:w-[min(62vw,880px)] md:opacity-[0.17]";
 
 export default function HeroSection() {
    const scrollToId = (id: string) => {
@@ -22,9 +20,7 @@ export default function HeroSection() {
 
    return (
       <section className="relative flex min-h-[clamp(760px,100svh,900px)] flex-col items-center overflow-hidden text-center text-white">
-         <CoverBackdrop priority />
-         <LeafRing className={`${RING} -left-[430px] md:-left-[calc(min(62vw,880px)*0.66)]`} />
-         <LeafRing className={`${RING} -right-[430px] rotate-180 md:-right-[calc(min(62vw,880px)*0.66)]`} />
+         <HeroBackdrop />
 
          <div className="relative flex w-full max-w-[900px] flex-1 flex-col items-center justify-center px-6 pt-11 pb-6 motion-safe:animate-fade-up">
             <Image
@@ -34,24 +30,15 @@ export default function HeroSection() {
                className="mb-8 h-auto w-[190px] invert md:mb-11 md:w-[250px]"
             />
 
-            <h1 className="flex items-center justify-center gap-3.5 md:gap-[30px]">
+            <h1>
                <Image
-                  src="/theme/mark.png"
-                  alt=""
-                  width={474}
-                  height={800}
-                  sizes="(min-width: 768px) 136px, 70px"
+                  src="/logos/gga-logo-recolored.png"
+                  alt="Green Guardian Awards"
+                  width={900}
+                  height={420}
+                  sizes="(min-width: 768px) 493px, 253px"
                   loading="eager"
                   className="h-[118px] w-auto md:h-[230px]"
-               />
-               <Image
-                  src="/theme/wordmark-light.png"
-                  alt="Green Guardian Awards"
-                  width={1097}
-                  height={761}
-                  sizes="(min-width: 768px) 315px, 162px"
-                  loading="eager"
-                  className="h-[112px] w-auto md:h-[218px]"
                />
             </h1>
 
@@ -91,7 +78,7 @@ export default function HeroSection() {
             </div>
          </div>
 
-         <p className="relative px-6 pb-6 text-[13px] leading-6 text-white/70">
+         <p className="relative px-6 pb-6 text-[13px] leading-6 text-white/80 [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
             Need help? Contact committee:{" "}
             <br className="sm:hidden" />
             <a href="mailto:dailyguardianmarketing@gmail.com" className="break-all font-semibold hover:underline">

@@ -4,7 +4,7 @@ import { useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import TrackIcon from "../TrackIcon";
-import { CoverBackdrop, LeafRing, SectionHeading } from "../theme";
+import { GreenBackdrop, SectionHeading } from "../theme";
 import { MAJOR_AWARDS, TRACKS, type Award, type TrackId } from "@/app/constants/awards";
 
 // `tab` is the short name on the tabs that phones and tablets get.
@@ -101,8 +101,7 @@ export default function CategoriesSection() {
 
    return (
       <section id="top" className="relative min-h-screen overflow-hidden py-20 lg:py-24">
-         <CoverBackdrop />
-         <LeafRing className="-top-40 -right-[420px] w-[820px] opacity-10" />
+         <GreenBackdrop />
          <div className="relative mx-auto w-full px-4 lg:max-w-7xl">
             <SectionHeading title="Award Categories" tone="dark" center />
 
