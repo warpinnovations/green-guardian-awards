@@ -32,13 +32,13 @@ export default function HeroSection() {
 
             <h1>
                <Image
-                  src="/logos/gga-logo-recolored.png"
-                  alt="Green Guardian Awards"
-                  width={900}
-                  height={420}
-                  sizes="(min-width: 768px) 493px, 253px"
+                  src="/logos/gga-logo-2027.webp"
+                  alt="Green Guardian Awards 2027"
+                  width={1800}
+                  height={512}
+                  sizes="(min-width: 768px) 720px, 320px"
                   loading="eager"
-                  className="h-[118px] w-auto md:h-[230px]"
+                  className="h-auto w-[320px] md:w-[720px]"
                />
             </h1>
 
