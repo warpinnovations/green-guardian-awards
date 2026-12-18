@@ -54,10 +54,10 @@ const faqs: FAQ[] = [
     question: "Can we submit a project that has already won another award?",
     answer: [
       {
-        main: "For LGUs, MSMEs and large corporations, no: entries must not have received recognition from any regional, national, or international award-giving body.",
+        main: "For LGUs, no: entries must not have received recognition from any regional, national, or international award-giving body.",
       },
       {
-        main: "Guidelines on prior recognition for individuals and youth organizations are to be announced.",
+        main: "For MSMEs and large corporations, entries must not have received an international award. Regional and national awards are allowed.",
       },
     ],
   },

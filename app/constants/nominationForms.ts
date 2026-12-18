@@ -92,7 +92,6 @@ export const NOMINATION_FORMS: Record<TrackId, NominationForm> = {
          option("Component City"),
          option("Municipality"),
          option("Highly Urbanized City"),
-         option("Barangay (Iloilo City)"),
       ],
       descriptionLabel: "Brief Project Description",
       nominatorUploads: [

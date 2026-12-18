@@ -36,7 +36,7 @@ const box = (title, ...rows) =>
 const awardRow = (award) =>
    `<p class="name">${esc(award.title)}${award.isNew ? " (new)" : ""}</p>
     <p>${esc(award.description)}</p>
-    <p class="examples">Examples: ${esc(award.examples)}</p>`;
+    ${award.examples ? `<p class="examples">Examples: ${esc(award.examples)}</p>` : ""}`;
 
 // Short boxes move to the next page whole, so a heading is never left behind.
 const keep = (table) => table.replace('class="box"', 'class="box keep"');

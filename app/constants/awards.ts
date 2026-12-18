@@ -28,7 +28,7 @@ export type TrackId = "lgu" | "msme" | "large-corporation" | "individual" | "you
 export type Award = {
    title: string;
    description: string;
-   examples: string;
+   examples?: string;
    isNew?: boolean;
 };
 
@@ -120,16 +120,21 @@ export const SPROUTING_GUARDIANS: Award = {
       "Campus clean-ups and waste segregation, school or barangay gardens, tree and mangrove planting, SK-led programs on waste, water, or renewable energy, youth-run composting or recycling projects, and youth innovation projects with local partners.",
 };
 
-export const MAJOR_AWARDS: Award[] = [SUSTAINABILITY_HERO, SPROUTING_GUARDIANS];
+// The committee kept this award from 2026 and uses its 2026 wording. The 2026 business champion is gone.
+export const LGU_CHAMPION: Award = {
+   title: "LGU Sustainability Champion of the Year",
+   description: "Awarded to the LGU demonstrating the highest level of achievement across all criteria.",
+};
 
-// The prior-award rule (LGUs and businesses) stays until the committee confirms
-// whether to drop it.
+export const MAJOR_AWARDS: Award[] = [LGU_CHAMPION, SUSTAINABILITY_HERO, SPROUTING_GUARDIANS];
+
+// Businesses may have won regional or national awards, but not an international one.
 const businessEligibility = (yearsInOperation: string): string[] => [
    "Must be a legally registered business operating within Western Visayas (Region 6).",
    "Business size (micro, small, medium or large) follows DTI definitions.",
    `Must have been in operation for at least ${yearsInOperation}.`,
    "Must be compliant with relevant environmental laws and regulations, with no major unresolved violations.",
-   "The nominated initiative must not have received recognition from any regional, national, or international award-giving body.",
+   "The nominated initiative must not have received an international award. Regional and national awards are allowed.",
 ];
 
 const BUSINESS_REQUIREMENTS: Requirement[] = [
@@ -155,9 +160,9 @@ export const TRACKS: Record<TrackId, Track> = {
       title: "Local Government Units",
       label: "Local Government Unit",
       nominees:
-         "Municipalities and component cities in Western Visayas, and Iloilo City (the highly urbanized city) with its barangays.",
+         "Municipalities and component cities in Western Visayas, and Iloilo City (the highly urbanized city).",
       eligibility: [
-         "Only municipalities, component cities, the highly urbanized city (Iloilo City), and barangays of Iloilo City within Western Visayas (Region 6) are eligible to participate.",
+         "Only municipalities, component cities, and the highly urbanized city (Iloilo City) within Western Visayas (Region 6) are eligible to participate.",
          "Must have at least one implemented environmental or sustainability initiative aligned with the award category being applied for.",
          "The project or program must have been implemented for a minimum of three (3) years prior to nomination.",
          "The initiative must be currently active or institutionalized, not a one-time or discontinued activity.",
@@ -187,9 +192,7 @@ export const TRACKS: Record<TrackId, Track> = {
       title: "Micro, Small, and Medium Enterprises",
       label: "MSME",
       nominees: "Legally registered MSMEs operating in Region 6.",
-      eligibility: businessEligibility(
-         "two (2) years (micro and small enterprises) or five (5) years (medium enterprises)",
-      ),
+      eligibility: businessEligibility("two (2) years"),
       requirements: BUSINESS_REQUIREMENTS,
       awards: BUSINESS_AWARDS,
    },
@@ -208,12 +211,7 @@ export const TRACKS: Record<TrackId, Track> = {
       label: "Individual",
       nominees:
          "Farmers and fisherfolk, community leaders and volunteers, educators and researchers, and residents of Western Visayas.",
-      eligibility: [
-         "Must be a resident of Western Visayas (Region 6).",
-         "Must lead the nominated initiative.",
-      ],
-      eligibilityPending:
-         "Further eligibility guidelines, including how long the initiative must have run, are to be announced.",
+      eligibility: ["Must be a resident of Western Visayas (Region 6)."],
       requirements: [
          "Nomination form completed by a third-party nominator, with the nominee's consent. Self-nominations are not accepted.",
       ],
@@ -229,10 +227,9 @@ export const TRACKS: Record<TrackId, Track> = {
       eligibility: [
          "Must be a youth council or youth organization based in Western Visayas (Aklan, Antique, Capiz, Guimaras, Iloilo, or Iloilo City). This includes SK councils and federations, school-based youth organizations, and community or LGU-accredited youth groups.",
          "Must be youth-led, with the initiative planned and carried out by members aged 15 to 30.",
-         "Must have been active for at least one (1) year.",
+         "Must have been active for at least one (1) year, and the nominated initiative must have run for at least [six (6) months] within the past [two (2)] years.",
          "Must be in good standing with its school, LGU, or governing body, with no unresolved administrative, financial, or environmental issues.",
       ],
-      eligibilityPending: "The minimum running period for the nominated initiative is to be announced.",
       requirements: [
          "Nomination form, completed and signed by an authorized representative (SK Chairperson, organization president, or adviser).",
          "Organization profile, including the type of organization, location, years active, number of members, and officer details.",

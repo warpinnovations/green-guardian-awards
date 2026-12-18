@@ -13,7 +13,7 @@ const SPECIAL_AWARD_TRACKS: { id: TrackId; tab: string }[] = [
    { id: "msme", tab: "MSME" },
    { id: "large-corporation", tab: "Large Corp" },
 ];
-const MAJOR_AWARD_TRACKS: TrackId[] = ["individual", "youth"];
+const MAJOR_AWARD_TRACKS: TrackId[] = ["lgu", "individual", "youth"];
 
 function AwardItem({
    award,
@@ -58,9 +58,11 @@ function AwardItem({
             <div className="overflow-hidden">
                <div className="rounded-2xl border border-gold/25 bg-forest/70 p-5 text-sm leading-relaxed text-white/90 shadow-lg backdrop-blur-sm">
                   <p>{award.description}</p>
-                  <p className="mt-4">
-                     <strong className="text-gold-light">Examples:</strong> {award.examples}
-                  </p>
+                  {award.examples && (
+                     <p className="mt-4">
+                        <strong className="text-gold-light">Examples:</strong> {award.examples}
+                     </p>
+                  )}
                </div>
             </div>
          </div>
@@ -150,7 +152,7 @@ export default function CategoriesSection() {
                <SectionHeading title="Major Awards" tone="dark" center />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-8 max-w-4xl mx-auto items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mt-8 mx-auto items-start">
                {MAJOR_AWARDS.map((award, i) => (
                   <div key={award.title} className="flex flex-col gap-4">
                      {heading(MAJOR_AWARD_TRACKS[i])}
